@@ -1,0 +1,19 @@
+{
+  "name": "zhanglongen-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "zhanglongen 课程项目后端：Node.js + Express",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js"
+  },
+  "author": "zhanglongen",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "mysql2": "^3.24.6"
+  }
+}

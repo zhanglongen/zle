@@ -1,0 +1,10 @@
+# 姓名：zhanglongen | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
+
+node_modules/
+backend/node_modules/
+
+# 环境变量（含数据库凭据，禁止提交）
+.env
+backend/.env
+
+*.log

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人网页作品集 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+</head>
+<body>
+  <canvas id="zhangCanvas" class="zhang_canvas"></canvas>
+  <div class="zhang_canvas_mask"></div>
+
+  <div class="zhang_page">
+    <header class="zhang_hero">
+      <span class="zhang_badge">项目类别 · 自选</span>
+      <h1 class="zhang_hero_title">个人网页作品集</h1>
+      <p class="zhang_hero_desc">
+        基于原生 HTML / CSS / JavaScript 与 Node.js + Express、MySQL 构建的全栈练习项目，
+        所有页面与接口均由本人独立完成。
+      </p>
+      <div class="zhang_meta">
+        <div class="zhang_meta_item">
+          <span class="zhang_meta_label">姓名</span>
+          <span class="zhang_meta_value">张珑恩</span>
+        </div>
+        <div class="zhang_meta_item">
+          <span class="zhang_meta_label">学号</span>
+          <span class="zhang_meta_value">24002060418</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="zhang_nav_section">
+      <div class="zhang_nav_head">
+        <h2 class="zhang_nav_title">页面导航</h2>
+        <span class="zhang_nav_count" id="zhangNavCount"></span>
+      </div>
+      <div class="zhang_nav_grid" id="zhangNavGrid"></div>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status" id="zhangStatus">正在检测后端服务……</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_canvas.js"></script>
+  <script src="js/zhang_main.js"></script>
+</body>
+</html>
