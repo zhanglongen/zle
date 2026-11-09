@@ -9,6 +9,11 @@
       zhangName: '首页',
       zhangPath: 'index.html',
       zhangDesc: '项目入口，汇总所有已完成页面'
+    },
+    {
+      zhangName: '数据库连接测试',
+      zhangPath: 'database.html',
+      zhangDesc: '输入用户名与密码，测试 MySQL 连接'
     }
   ];
 

@@ -44,3 +44,61 @@ GET http://localhost:8418/api/health
 ```
 
 - 修改时间：2026-11-09 13:57
+
+---
+
+## 2026-11-09 14:10
+
+- 接口路径：`/api/database/test`
+- HTTP 方法：`POST`
+- 请求参数：JSON Body
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `zhangUser` | string | 是 | MySQL 用户名 |
+| `zhangPassword` | string | 否 | MySQL 密码 |
+
+示例请求：
+
+```json
+{
+  "zhangUser": "root",
+  "zhangPassword": "your_password"
+}
+```
+
+- 响应格式（连接成功）：
+
+```json
+{
+  "code": 0,
+  "msg": "数据库连接成功",
+  "data": {
+    "zhangHost": "localhost",
+    "zhangUser": "root",
+    "zhangVersion": "8.0.29",
+    "zhangDatabaseCount": 9,
+    "zhangDatabases": ["information_schema", "mysql", "zhang_webapp"]
+  }
+}
+```
+
+- 响应格式（用户名或密码错误）：
+
+```json
+{
+  "code": 4002,
+  "msg": "用户名或密码错误，无法连接数据库",
+  "data": { "zhangHost": "localhost", "zhangUser": "root", "zhangErrorCode": "ER_ACCESS_DENIED_ERROR" }
+}
+```
+
+- 响应格式（用户名为空）：
+
+```json
+{ "code": 4001, "msg": "用户名不能为空", "data": null }
+```
+
+- 说明：主机地址取自 `backend/.env` 的 `DB_HOST`，页面不传入主机；连接使用后立即关闭。
+- 修改时间：2026-11-09 14:10
+

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_database.css">
+</head>
+<body>
+  <div class="zhang_page">
+    <header class="zhang_hero">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <span class="zhang_badge">功能页面 · MySQL</span>
+      <h1 class="zhang_hero_title">数据库连接测试</h1>
+      <p class="zhang_hero_desc">
+        输入 MySQL 账号与密码，点击测试后由后端临时建立连接并返回结果，
+        主机地址读取自 <code class="zhang_code">backend/.env</code> 的 <code class="zhang_code">DB_HOST</code>。
+      </p>
+    </header>
+
+    <main class="zhang_db_section">
+      <form class="zhang_db_form" id="zhangDbForm" autocomplete="off">
+        <div class="zhang_db_field">
+          <label class="zhang_db_label" for="zhangDbUser">用户名</label>
+          <input class="zhang_db_input" id="zhangDbUser" name="zhangUser" type="text" placeholder="例如：root" value="root" required>
+        </div>
+
+        <div class="zhang_db_field">
+          <label class="zhang_db_label" for="zhangDbPassword">密码</label>
+          <input class="zhang_db_input" id="zhangDbPassword" name="zhangPassword" type="password" placeholder="请输入数据库密码" value="root" required>
+        </div>
+
+        <button class="zhang_db_button" id="zhangDbSubmit" type="submit">测试连接</button>
+      </form>
+
+      <div class="zhang_db_result zhang_db_result_idle" id="zhangDbResult">
+        <p class="zhang_db_result_title" id="zhangDbResultTitle">等待测试</p>
+        <div class="zhang_db_result_body" id="zhangDbResultBody">
+          填写账号密码后点击「测试连接」查看结果。
+        </div>
+      </div>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：database.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_database.js"></script>
+</body>
+</html>

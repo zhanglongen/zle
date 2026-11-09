@@ -26,6 +26,7 @@
 ├── AGENTS.md                 # 项目开发规则
 ├── README.md                 # 项目说明
 ├── zhang_prompt.md           # 开发提示词记录
+├── zhang_start.bat           # Windows 一键启动后端
 ├── backend/
 │   ├── app.js                # 服务入口
 │   ├── .env                  # 数据库凭据（不提交）
@@ -36,14 +37,21 @@
 │   └── zhang_database.md     # 数据库 SQL 记录
 └── frontend/
     ├── index.html            # 首页（页面导航）
+    ├── database.html         # 数据库连接测试
     ├── css/zhang_main.css
+    ├── css/zhang_database.css
     ├── js/zhang_canvas.js    # canvas 背景动画
     ├── js/zhang_main.js
+    ├── js/zhang_database.js
     ├── fonts/                # iconfont 图标（如有）
     └── images/
 ```
 
 ## 运行方式
+
+Windows 下直接双击根目录的 `zhang_start.bat`，会自动安装缺失依赖并启动服务。
+
+也可手动执行：
 
 ```bash
 cd backend
@@ -58,3 +66,5 @@ node app.js
 | 页面 | 说明 |
 | --- | --- |
 | `index.html` | 首页，含项目信息、页面导航与 canvas 粒子背景动画 |
+| `database.html` | 数据库连接测试，输入用户名与密码验证 MySQL 连接 |
+
