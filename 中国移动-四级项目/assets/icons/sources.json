@@ -1,0 +1,37 @@
+[
+  {
+    "name": "首页",
+    "file": "home.svg",
+    "iconfont_id": "11372703",
+    "svg_hash": "c5d1c2c4580a794e2f20ed14f27c4768",
+    "source": "https://www.iconfont.cn/search/index?searchType=icon&q=首页"
+  },
+  {
+    "name": "服务",
+    "file": "service.svg",
+    "iconfont_id": "5388034",
+    "svg_hash": "c7af5bdd1046c76f3a75de9ec14769c5",
+    "source": "https://www.iconfont.cn/search/index?searchType=icon&q=服务"
+  },
+  {
+    "name": "5G",
+    "file": "five-g.svg",
+    "iconfont_id": "47261144",
+    "svg_hash": "f6303bfd6d3ec0877b69fd2e9497ce58",
+    "source": "https://www.iconfont.cn/search/index?searchType=icon&q=5G"
+  },
+  {
+    "name": "套餐",
+    "file": "plans.svg",
+    "iconfont_id": "7677935",
+    "svg_hash": "6ab9b6ae4f784f225ea1b0e0f6659054",
+    "source": "https://www.iconfont.cn/search/index?searchType=icon&q=套餐"
+  },
+  {
+    "name": "我的",
+    "file": "profile.svg",
+    "iconfont_id": "7407567",
+    "svg_hash": "ea0c8d85d2f5da37fe270e05ea496177",
+    "source": "https://www.iconfont.cn/search/index?searchType=icon&q=我的"
+  }
+]

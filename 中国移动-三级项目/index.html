@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN" class="site-root cmcc-theme" data-student="24002060418-张珑恩">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="中国移动 5G 智享服务网页设计项目，包含导航、品牌主视觉、网络优势、服务卡片和资费方案。"
+    >
+    <title>中国移动 5G 智享服务</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- 项目标识：cmcc；请在提交前将 data-student 和 README 中的学号姓名替换为本人信息。 -->
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#home" aria-label="中国移动智享服务首页">
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-orbit brand-orbit--one"></span>
+            <span class="brand-orbit brand-orbit--two"></span>
+            <span class="brand-core"></span>
+          </span>
+          <span class="brand-copy">
+            <strong>中国移动</strong>
+            <small>CHINA MOBILE</small>
+          </span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="nav-toggle__lines" aria-hidden="true"></span>
+          <span class="sr-only">打开导航菜单</span>
+        </button>
+
+        <nav class="primary-nav" id="primary-navigation" aria-label="主要导航">
+          <a class="nav-link is-active" href="#home">首页</a>
+          <a class="nav-link" href="#network">网络优势</a>
+          <a class="nav-link" href="#services">智享服务</a>
+          <a class="nav-link" href="#plans">热门套餐</a>
+          <a class="nav-link nav-link--button" href="#support">在线帮助</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero cmcc-section" id="home" aria-labelledby="hero-title">
+        <div class="hero-glow hero-glow--left" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--right" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span> 连接美好数字生活</p>
+            <h1 id="hero-title">让每一次连接<br><em>更快一步</em></h1>
+            <p class="hero-lead">
+              从高速 5G 到全屋智联，从个人权益到家庭关怀，中国移动以稳定网络和贴心服务，
+              陪伴生活的每一个重要时刻。
+            </p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#plans">
+                查看热门套餐
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M4 10h11M11 5l5 5-5 5"></path>
+                </svg>
+              </a>
+              <a class="button button--ghost" href="#services">探索智享服务</a>
+            </div>
+            <dl class="hero-metrics" aria-label="服务数据">
+              <div>
+                <dt>99.9%</dt>
+                <dd>核心区域网络可用率</dd>
+              </div>
+              <div>
+                <dt>7×24</dt>
+                <dd>在线客户服务</dd>
+              </div>
+              <div>
+                <dt>1.4 亿+</dt>
+                <dd>家庭宽带服务用户</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-visual" aria-labelledby="hero-visual-caption">
+            <div class="hero-visual__halo" aria-hidden="true"></div>
+            <svg
+              class="hero-illustration"
+              viewBox="0 0 620 620"
+              role="img"
+              aria-label="5G 网络连接手机、家庭与城市设备的示意图"
+            >
+              <defs>
+                <linearGradient id="screen-fill" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#0f7dff"></stop>
+                  <stop offset=".55" stop-color="#3c9cff"></stop>
+                  <stop offset="1" stop-color="#55d7cf"></stop>
+                </linearGradient>
+                <linearGradient id="phone-edge" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff"></stop>
+                  <stop offset="1" stop-color="#dceaff"></stop>
+                </linearGradient>
+                <filter id="soft-shadow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#06489d" flood-opacity=".2"></feDropShadow>
+                </filter>
+              </defs>
+
+              <circle cx="310" cy="305" r="224" fill="none" stroke="#c8e3ff" stroke-width="1.5" stroke-dasharray="6 10"></circle>
+              <circle cx="310" cy="305" r="176" fill="none" stroke="#99d4ff" stroke-width="1.5" stroke-dasharray="3 11"></circle>
+              <circle cx="310" cy="305" r="126" fill="none" stroke="#7bc9ff" stroke-width="1" opacity=".7"></circle>
+
+              <g class="signal-arcs" fill="none" stroke="#23a7ff" stroke-width="7" stroke-linecap="round">
+                <path d="M176 214a176 176 0 0 0-30 212"></path>
+                <path d="M139 180a228 228 0 0 0-39 277"></path>
+                <path d="M446 215a176 176 0 0 1 31 211"></path>
+                <path d="M484 180a228 228 0 0 1 40 277"></path>
+              </g>
+
+              <g filter="url(#soft-shadow)">
+                <rect x="220" y="112" width="184" height="380" rx="42" fill="url(#phone-edge)" stroke="#bdd9f8" stroke-width="2"></rect>
+                <rect x="233" y="126" width="158" height="352" rx="31" fill="#f8fbff"></rect>
+                <rect x="287" y="134" width="50" height="8" rx="4" fill="#d8e7f7"></rect>
+              </g>
+
+              <rect x="250" y="162" width="124" height="161" rx="24" fill="url(#screen-fill)"></rect>
+              <circle cx="313" cy="190" r="39" fill="#fff" opacity=".12"></circle>
+              <circle cx="285" cy="222" r="68" fill="#fff" opacity=".08"></circle>
+              <text x="267" y="214" fill="#fff" font-size="44" font-weight="800" font-family="Arial, sans-serif">5G</text>
+              <path d="M274 241h76M274 256h53M274 271h64" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".72"></path>
+
+              <circle cx="313" cy="355" r="37" fill="#edf7ff" stroke="#b9dbff"></circle>
+              <path d="M296 359a17 17 0 0 1 34 0M313 329v9M281 345l7 5M345 345l-7 5" fill="none" stroke="#1677ff" stroke-width="3.5" stroke-linecap="round"></path>
+              <rect x="263" y="409" width="100" height="11" rx="5.5" fill="#cfe6ff"></rect>
+              <rect x="278" y="433" width="70" height="7" rx="3.5" fill="#e0edff"></rect>
+
+              <g class="floating-chip floating-chip--one" filter="url(#soft-shadow)">
+                <rect width="126" height="58" rx="18" fill="#fff"></rect>
+                <circle cx="29" cy="29" r="16" fill="#e5f4ff"></circle>
+                <path d="M22 31h14M25 25h8M25 37h8" stroke="#1677ff" stroke-width="2.5" stroke-linecap="round"></path>
+                <text x="54" y="24" fill="#1a3553" font-size="12" font-weight="700">千兆宽带</text>
+                <text x="54" y="42" fill="#6f8499" font-size="9">稳定高速连接</text>
+              </g>
+
+              <g class="floating-chip floating-chip--two" filter="url(#soft-shadow)">
+                <rect width="126" height="58" rx="18" fill="#fff"></rect>
+                <circle cx="29" cy="29" r="16" fill="#ddfff9"></circle>
+                <path d="M20 33l6 6 12-15" fill="none" stroke="#00a89d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <text x="54" y="24" fill="#1a3553" font-size="12" font-weight="700">贴心服务</text>
+                <text x="54" y="42" fill="#6f8499" font-size="9">全天候在线</text>
+              </g>
+
+              <g class="floating-dots" fill="#26a6ff">
+                <circle cx="98" cy="314" r="5"></circle>
+                <circle cx="525" cy="270" r="6"></circle>
+                <circle cx="517" cy="405" r="4"></circle>
+                <circle cx="122" cy="433" r="4"></circle>
+              </g>
+            </svg>
+            <figcaption id="hero-visual-caption" class="sr-only">
+              移动网络将手机、家庭宽带和生活服务连接在一起的品牌插画
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="network-section cmcc-section" id="network" aria-labelledby="network-title">
+        <div class="container">
+          <div class="section-heading section-heading--split">
+            <div>
+              <p class="eyebrow"><span></span> 网络能力</p>
+              <h2 id="network-title">好网络，让距离更近</h2>
+            </div>
+            <p>
+              围绕覆盖、速度与稳定三个维度组织内容，用清晰的数据和易读的图表呈现网络优势。
+            </p>
+          </div>
+
+          <!-- 典型元素二：左侧图片，右侧文字 -->
+          <div class="network-panel">
+            <figure class="network-visual" aria-labelledby="network-visual-caption">
+              <div class="map-toolbar">
+                <span class="map-toolbar__dot"></span>
+                <strong>全国网络质量概览</strong>
+                <span class="map-toolbar__tag">实时视图</span>
+              </div>
+              <div class="network-map">
+                <svg viewBox="0 0 620 390" role="img" aria-label="城市网络连接与质量分布示意图">
+                  <defs>
+                    <linearGradient id="map-fill" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#edf7ff"></stop>
+                      <stop offset="1" stop-color="#f7fcff"></stop>
+                    </linearGradient>
+                    <radialGradient id="pulse-fill">
+                      <stop offset="0" stop-color="#1e8fff" stop-opacity=".28"></stop>
+                      <stop offset="1" stop-color="#1e8fff" stop-opacity="0"></stop>
+                    </radialGradient>
+                  </defs>
+                  <rect width="620" height="390" rx="24" fill="url(#map-fill)"></rect>
+                  <g fill="none" stroke="#b9dbf7" stroke-width="1.4" opacity=".65">
+                    <path d="M64 82c53-28 99-13 134 17s89 15 119-9 81-16 118 3 71 9 111-18"></path>
+                    <path d="M38 151c66 30 123 13 172-9 52-23 100-5 128 27s86 32 134 6 77-19 110-1"></path>
+                    <path d="M69 232c62-16 105 16 140 39s83 28 121 6 56-53 106-48 80 38 124 22"></path>
+                    <path d="M117 321c42-38 90-40 131-9s84 30 126-5 70-51 123-35 52 28 80 18"></path>
+                  </g>
+                  <g fill="none" stroke="#7bc6ff" stroke-width="1.8" opacity=".9">
+                    <path d="M102 122 235 85l90 69 106-45 87 75"></path>
+                    <path d="M235 85 201 236l124 80 55-116 51-12"></path>
+                    <path d="M325 154 473 109l-25 146 77 28"></path>
+                  </g>
+                  <g>
+                    <circle cx="235" cy="85" r="46" fill="url(#pulse-fill)"></circle>
+                    <circle cx="235" cy="85" r="7" fill="#1677ff"></circle>
+                    <circle cx="325" cy="154" r="52" fill="url(#pulse-fill)"></circle>
+                    <circle cx="325" cy="154" r="8" fill="#1677ff"></circle>
+                    <circle cx="431" cy="109" r="48" fill="url(#pulse-fill)"></circle>
+                    <circle cx="431" cy="109" r="7" fill="#16b8aa"></circle>
+                    <circle cx="473" cy="255" r="36" fill="url(#pulse-fill)"></circle>
+                    <circle cx="473" cy="255" r="6" fill="#1677ff"></circle>
+                    <circle cx="201" cy="236" r="42" fill="url(#pulse-fill)"></circle>
+                    <circle cx="201" cy="236" r="7" fill="#16b8aa"></circle>
+                    <circle cx="102" cy="122" r="5" fill="#6c9ecb"></circle>
+                    <circle cx="518" cy="283" r="5" fill="#6c9ecb"></circle>
+                  </g>
+                  <g font-family="'Microsoft YaHei', sans-serif" font-size="12" fill="#345b7d">
+                    <text x="250" y="75">北京</text>
+                    <text x="343" y="153">上海</text>
+                    <text x="448" y="101">青岛</text>
+                    <text x="487" y="261">广州</text>
+                  </g>
+                </svg>
+                <div class="coverage-card">
+                  <span>全省主城区 5G 覆盖率</span>
+                  <strong>98.6<small>%</small></strong>
+                  <div class="coverage-bar"><i></i></div>
+                </div>
+              </div>
+              <div class="network-legend" aria-label="图例">
+                <span><i class="legend-dot legend-dot--blue"></i>5G 核心覆盖</span>
+                <span><i class="legend-dot legend-dot--teal"></i>千兆宽带</span>
+                <span><i class="legend-line"></i>骨干网络</span>
+              </div>
+              <figcaption id="network-visual-caption" class="sr-only">
+                全国重点城市网络连接与覆盖质量可视化图表
+              </figcaption>
+            </figure>
+
+            <div class="network-copy">
+              <p class="section-index">01 / NETWORK</p>
+              <h3>覆盖广、时延低、体验稳</h3>
+              <p>
+                通过持续优化网络结构，为视频通话、云游戏、远程办公和智慧家庭提供稳定支撑。
+                页面采用左图右文结构，将可视化图表与核心卖点放在同一视觉层级中。
+              </p>
+              <ul class="feature-list">
+                <li>
+                  <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 16a10 10 0 0 1 14 0M8 19a6 6 0 0 1 8 0M11 22a2 2 0 0 1 2 0M12 13V8"></path></svg>
+                  </span>
+                  <span><strong>广域覆盖</strong><small>重点区域连续覆盖，室内外连接更稳定</small></span>
+                </li>
+                <li>
+                  <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                  </span>
+                  <span><strong>低时延响应</strong><small>面向实时应用优化，在线互动更顺畅</small></span>
+                </li>
+                <li>
+                  <span class="feature-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 18V9l5-4 5 4v9M4 20h16M10 20v-5h4v5"></path></svg>
+                  </span>
+                  <span><strong>全屋智联</strong><small>一个网络连接手机、电视和智能家居</small></span>
+                </li>
+              </ul>
+              <div class="network-stat-row">
+                <div><strong>42 ms</strong><span>平均网络时延</span></div>
+                <div><strong>1 Gbps</strong><span>千兆宽带接入</span></div>
+                <div><strong>99.9%</strong><span>服务可用率</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services-section cmcc-section" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-heading section-heading--center">
+            <p class="eyebrow"><span></span> 智享服务</p>
+            <h2 id="services-title">把贴心服务放进每一天</h2>
+            <p>覆盖通话、宽带、娱乐与家庭关怀，以清晰的服务卡片降低信息查找成本。</p>
+          </div>
+
+          <!-- 典型元素一：上方图形，下方文字卡片 -->
+          <div class="service-grid">
+            <article class="service-card">
+              <div class="service-card__visual service-card__visual--blue">
+                <svg viewBox="0 0 300 188" role="img" aria-label="5G 通信信号插画">
+                  <circle cx="94" cy="88" r="66" fill="#fff" opacity=".11"></circle>
+                  <circle cx="94" cy="88" r="45" fill="#fff" opacity=".1"></circle>
+                  <path d="M74 65a34 34 0 0 0 0 48M61 51a54 54 0 0 0 0 76" fill="none" stroke="#d8efff" stroke-width="5" stroke-linecap="round"></path>
+                  <rect x="169" y="39" width="79" height="128" rx="18" fill="#fff" opacity=".96"></rect>
+                  <rect x="181" y="54" width="55" height="85" rx="11" fill="#147df2"></rect>
+                  <text x="191" y="87" fill="#fff" font-size="23" font-weight="800" font-family="Arial, sans-serif">5G</text>
+                  <path d="M191 106h36M191 119h25" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"></path>
+                  <circle cx="209" cy="153" r="4" fill="#9fc7ec"></circle>
+                </svg>
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__number">01</span>
+                <h3>5G 智享套餐</h3>
+                <p>大流量与通话权益灵活组合，满足工作、娱乐和出行场景。</p>
+                <a href="#plans">查看套餐 <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__visual service-card__visual--teal">
+                <svg viewBox="0 0 300 188" role="img" aria-label="全屋宽带与智能家居插画">
+                  <circle cx="235" cy="50" r="63" fill="#fff" opacity=".1"></circle>
+                  <rect x="42" y="88" width="103" height="68" rx="16" fill="#fff" opacity=".96"></rect>
+                  <rect x="54" y="101" width="79" height="42" rx="8" fill="#0faea4"></rect>
+                  <path d="M66 131c9-18 22-28 41-31" fill="none" stroke="#9cf3ea" stroke-width="5" stroke-linecap="round"></path>
+                  <rect x="67" y="156" width="7" height="19" rx="3" fill="#fff"></rect>
+                  <rect x="112" y="156" width="7" height="19" rx="3" fill="#fff"></rect>
+                  <path d="M162 91h39a12 12 0 0 1 12 12v49h-51v-49a12 12 0 0 1 12-12z" fill="#fff" opacity=".92"></path>
+                  <path d="M173 152V97h35v55" fill="none" stroke="#59cfc5" stroke-width="4"></path>
+                  <circle cx="187" cy="113" r="14" fill="#d9fff9"></circle>
+                  <path d="M173 69l29-18 29 18M154 54l48-31 48 31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".75"></path>
+                </svg>
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__number">02</span>
+                <h3>千兆家庭宽带</h3>
+                <p>家庭组网与 Wi-Fi 优化，让客厅、书房和卧室都保持顺畅连接。</p>
+                <a href="#support">预约安装 <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__visual service-card__visual--orange">
+                <svg viewBox="0 0 300 188" role="img" aria-label="会员权益与礼盒插画">
+                  <circle cx="88" cy="80" r="70" fill="#fff" opacity=".12"></circle>
+                  <rect x="111" y="78" width="115" height="80" rx="14" fill="#fff" opacity=".95"></rect>
+                  <path d="M111 101h115M168 78v80" stroke="#ffc99a" stroke-width="3"></path>
+                  <path d="M159 78c-25-2-37-23-23-33 13-9 28 11 32 33 5-24 22-42 34-30 13 13-5 31-43 30z" fill="#ffac5e"></path>
+                  <path d="M154 143c-19-11-38-26-38-44 0-12 9-21 20-21 8 0 13 4 18 11 5-7 10-11 18-11 11 0 20 9 20 21 0 18-19 33-38 44z" fill="#fff" opacity=".85"></path>
+                  <circle cx="229" cy="63" r="7" fill="#fff" opacity=".9"></circle>
+                  <circle cx="49" cy="118" r="5" fill="#fff" opacity=".6"></circle>
+                </svg>
+              </div>
+              <div class="service-card__body">
+                <span class="service-card__number">03</span>
+                <h3>会员权益中心</h3>
+                <p>聚合视频、出行与生活优惠，让常用权益更容易发现和使用。</p>
+                <a href="#plans">了解权益 <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="plans-section cmcc-section" id="plans" aria-labelledby="plans-title">
+        <div class="container">
+          <div class="section-heading section-heading--split plans-heading">
+            <div>
+              <p class="eyebrow eyebrow--light"><span></span> 热门套餐</p>
+              <h2 id="plans-title">找到适合你的连接方式</h2>
+            </div>
+            <p>用“核心参数 + 权益列表”的结构对比套餐，减少页面跳转，方便用户快速选择。</p>
+          </div>
+
+          <!-- 典型元素三：参数列表与横向卡片 -->
+          <div class="plan-grid">
+            <article class="plan-card">
+              <div class="plan-card__top">
+                <span class="plan-label">轻量日常</span>
+                <p>畅享套餐</p>
+                <div class="plan-price"><strong>59</strong><span>元 / 月</span></div>
+              </div>
+              <ul>
+                <li><span>国内流量</span><strong>30 GB</strong></li>
+                <li><span>国内通话</span><strong>200 分钟</strong></li>
+                <li><span>家庭宽带</span><strong>可选加装</strong></li>
+                <li><span>热门权益</span><strong>3 选 1</strong></li>
+              </ul>
+              <button class="plan-action" type="button" data-plan="畅享套餐">咨询办理</button>
+            </article>
+
+            <article class="plan-card plan-card--featured">
+              <span class="recommended">人气推荐</span>
+              <div class="plan-card__top">
+                <span class="plan-label">畅快工作娱乐</span>
+                <p>5G 智享套餐</p>
+                <div class="plan-price"><strong>99</strong><span>元 / 月</span></div>
+              </div>
+              <ul>
+                <li><span>国内流量</span><strong>80 GB</strong></li>
+                <li><span>国内通话</span><strong>500 分钟</strong></li>
+                <li><span>家庭宽带</span><strong>300 Mbps</strong></li>
+                <li><span>热门权益</span><strong>每月任选</strong></li>
+              </ul>
+              <button class="plan-action plan-action--featured" type="button" data-plan="5G 智享套餐">
+                咨询办理
+              </button>
+            </article>
+
+            <article class="plan-card">
+              <div class="plan-card__top">
+                <span class="plan-label">全家共享</span>
+                <p>家庭融合套餐</p>
+                <div class="plan-price"><strong>159</strong><span>元 / 月</span></div>
+              </div>
+              <ul>
+                <li><span>共享流量</span><strong>120 GB</strong></li>
+                <li><span>家庭通话</span><strong>1000 分钟</strong></li>
+                <li><span>千兆宽带</span><strong>1000 Mbps</strong></li>
+                <li><span>副卡服务</span><strong>可添加 2 张</strong></li>
+              </ul>
+              <button class="plan-action" type="button" data-plan="家庭融合套餐">咨询办理</button>
+            </article>
+          </div>
+          <p class="plan-note">页面套餐内容为课程项目演示信息，实际资费与可用地区请以中国移动官方渠道为准。</p>
+        </div>
+      </section>
+
+      <section class="support-section cmcc-section" id="support" aria-labelledby="support-title">
+        <div class="container support-panel">
+          <div class="support-visual" aria-hidden="true">
+            <span class="support-ring support-ring--outer"></span>
+            <span class="support-ring support-ring--inner"></span>
+            <svg viewBox="0 0 120 120">
+              <path d="M34 37c5-8 12-9 17-2l7 10c3 4 1 8-2 11l-7 6c7 14 18 24 32 30l5-8c3-4 7-5 11-2l11 7c7 5 6 12-1 17-7 6-18 7-28 3-29-12-47-35-51-63-1-5 1-7 6-9z"></path>
+              <path d="M77 28c16 4 27 15 31 31M82 44c8 2 14 8 16 16" fill="none"></path>
+            </svg>
+          </div>
+          <div class="support-copy">
+            <p class="eyebrow"><span></span> 在线帮助</p>
+            <h2 id="support-title">需要帮助？我们随时在线</h2>
+            <p>通过在线客服、营业厅查询和常见问题入口，快速找到解决方案。</p>
+          </div>
+          <div class="support-actions">
+            <a class="button button--primary" href="tel:10086">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l3 2-1 4c1 3 3 5 6 6l4-1 2 3c-1 2-3 3-5 2C8 17 3 12 1 6c-1-2 1-3 4-3z"></path></svg>
+              拨打 10086
+            </a>
+            <button class="button button--outline" type="button" data-open-support>联系在线顾问</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand--footer" href="#home">
+            <span class="brand-mark" aria-hidden="true">
+              <span class="brand-orbit brand-orbit--one"></span>
+              <span class="brand-orbit brand-orbit--two"></span>
+              <span class="brand-core"></span>
+            </span>
+            <span class="brand-copy"><strong>中国移动</strong><small>CHINA MOBILE</small></span>
+          </a>
+          <p>连接美好数字生活</p>
+        </div>
+        <div class="footer-links">
+          <div>
+            <strong>快捷服务</strong>
+            <a href="#network">网络覆盖</a>
+            <a href="#services">业务办理</a>
+            <a href="#plans">资费查询</a>
+          </div>
+          <div>
+            <strong>服务支持</strong>
+            <a href="#support">帮助中心</a>
+            <a href="tel:10086">客服热线</a>
+            <a href="#home">隐私说明</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 中国移动主题课程项目</span>
+        <span>高级网页设计 I · 网页元素设计</span>
+      </div>
+    </footer>
+
+    <dialog class="support-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="关闭对话框">×</button>
+      <span class="dialog-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <path d="M6 8h20v15H6zM11 28l5-5"></path>
+          <circle cx="16" cy="15.5" r="4"></circle>
+        </svg>
+      </span>
+      <p class="dialog-kicker">ONLINE SERVICE</p>
+      <h2 id="dialog-title">在线顾问</h2>
+      <p class="dialog-message">课程项目演示页面，实际业务请联系中国移动客服热线 10086 或前往官方营业厅。</p>
+      <button class="button button--primary dialog-confirm" type="button">我知道了</button>
+    </dialog>
+  </body>
+</html>
