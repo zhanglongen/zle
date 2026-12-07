@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-12 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_chat.css">
+</head>
+<body>
+  <div class="zhang_chat_page">
+    <header class="zhang_chat_header">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <div class="zhang_chat_title_row">
+        <span class="zhang_badge">AI 对话</span>
+        <h1 class="zhang_chat_title">AI 智能聊天助手</h1>
+      </div>
+      <p class="zhang_chat_subtitle">
+        模型：<code class="zhang_code">deepseek-ai/DeepSeek-V4-Flash</code>，
+        接口：<code class="zhang_code">POST /api/chat/send</code>，
+        所有提示词与响应均输出到浏览器控制台。
+      </p>
+    </header>
+
+    <main class="zhang_chat_main">
+      <div class="zhang_chat_window" id="zhangChatWindow">
+        <div class="zhang_chat_msg zhang_chat_msg_system">
+          <div class="zhang_chat_msg_body">
+            你好！我是 AI 助手，由 DeepSeek-V4.1-Flash 驱动。你可以直接开始对话，所有发送的提示词和接收到的回复都会在浏览器控制台打印出来，按 <kbd>F12</kbd> 打开控制台查看。
+          </div>
+        </div>
+      </div>
+
+      <form class="zhang_chat_form" id="zhangChatForm" autocomplete="off">
+        <textarea
+          class="zhang_chat_input"
+          id="zhangChatInput"
+          placeholder="在这里输入你的问题，按 Enter 发送（Shift + Enter 换行）……"
+          rows="2"
+        ></textarea>
+        <div class="zhang_chat_actions">
+          <button type="button" class="zhang_chat_reset" id="zhangChatReset">清空对话</button>
+          <button type="submit" class="zhang_chat_send" id="zhangChatSend">发送</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：chat.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_chat.js"></script>
+</body>
+</html>

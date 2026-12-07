@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_gallery.css">
+</head>
+<body>
+  <div class="zhang_list_page">
+    <header class="zhang_hero">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <span class="zhang_badge">数据页面 · MySQL 表 zhang_gallery</span>
+      <h1 class="zhang_hero_title">图文列表</h1>
+      <p class="zhang_hero_desc">
+        图集数据存储在数据库表 <code class="zhang_code">zhang_gallery</code> 中，封面图为网络图片，
+        由后端接口 <code class="zhang_code">/api/gallery/list</code> 提供数据后渲染。
+      </p>
+    </header>
+
+    <section class="zhang_api_bar">
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">接口地址</span>
+        <a class="zhang_api_link" id="zhangApiLink" href="/api/gallery/list" target="_blank">GET /api/gallery/list</a>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">图集数量</span>
+        <span class="zhang_api_value" id="zhangGalleryTotal">加载中……</span>
+      </div>
+    </section>
+
+    <main class="zhang_gallery_grid" id="zhangGalleryGrid">
+      <p class="zhang_list_tip">正在请求后端接口，数据加载中……</p>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：gallery.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_gallery.js"></script>
+</body>
+</html>

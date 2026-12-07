@@ -17,7 +17,7 @@
 
 - Node.js + Express，RESTful + MVC 风格
 - 所有接口以 `/api/` 为前缀
-- 端口固定为 `8418`
+- 端口固定为 `8528`（8110 + 学号后四位 0418）
 - 使用 `express.static` 托管 `frontend/` 目录
 - 后端支持所有跨域访问
 - 依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`

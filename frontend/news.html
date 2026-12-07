@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!-- 姓名：zhanglongen | 学号：24002060418 | 时间：2026-11-23 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>科技新闻列表 | zhanglongen</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_news.css">
+</head>
+<body>
+  <div class="zhang_news_page">
+    <header class="zhang_news_topbar">
+      <a class="zhang_back_link zhang_news_back" href="index.html">← 返回首页</a>
+      <span class="zhang_news_source_tag"><i class="zhang_news_dot"></i>Supabase · PostgreSQL</span>
+    </header>
+
+    <section class="zhang_news_hero">
+      <p class="zhang_news_kicker">NEWSROOM · 每日科技简报</p>
+      <h1 class="zhang_news_hero_title">科技新闻列表</h1>
+      <p class="zhang_news_hero_desc">
+        新闻数据存储在 Supabase（PostgreSQL）表 <code class="zhang_code">zhang_news</code> 中，
+        由 Node.js + Express 后端读取并对外提供接口，前端负责搜索、分类筛选与分页渲染。
+      </p>
+
+      <div class="zhang_news_stats">
+        <div class="zhang_news_stat">
+          <span class="zhang_news_stat_value" id="zhangStatTotal">—</span>
+          <span class="zhang_news_stat_label">新闻总数</span>
+        </div>
+        <div class="zhang_news_stat">
+          <span class="zhang_news_stat_value" id="zhangStatCategory">—</span>
+          <span class="zhang_news_stat_label">新闻分类</span>
+        </div>
+        <div class="zhang_news_stat">
+          <span class="zhang_news_stat_value" id="zhangStatPage">—</span>
+          <span class="zhang_news_stat_label">当前页 / 总页</span>
+        </div>
+        <div class="zhang_news_stat">
+          <span class="zhang_news_stat_value" id="zhangStatUpdated">—</span>
+          <span class="zhang_news_stat_label">本页最新发布</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="zhang_news_toolbar">
+      <label class="zhang_news_search">
+        <svg class="zhang_news_search_icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <input class="zhang_news_search_input" id="zhangNewsSearch" type="search"
+               placeholder="搜索标题或摘要，例如：数据库" autocomplete="off">
+      </label>
+      <div class="zhang_news_filters" id="zhangNewsFilters"></div>
+    </section>
+
+    <section class="zhang_news_featured" id="zhangNewsFeatured" hidden></section>
+
+    <main class="zhang_news_grid" id="zhangNewsList" aria-live="polite">
+      <div class="zhang_news_skeleton"></div>
+      <div class="zhang_news_skeleton"></div>
+      <div class="zhang_news_skeleton"></div>
+    </main>
+
+    <nav class="zhang_news_pager" id="zhangNewsPager"></nav>
+
+    <footer class="zhang_news_footer">
+      <span class="zhang_news_footer_item">
+        接口：<a class="zhang_api_link" href="/api/news/list" target="_blank">GET /api/news/list</a>
+      </span>
+      <span class="zhang_footer_status zhang_status_success">数据源：Supabase · zhang_news</span>
+      <span class="zhang_footer_sign">zhanglongen · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_news.js"></script>
+</body>
+</html>

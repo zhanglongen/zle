@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-12 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库上传管理 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_knowledge.css">
+</head>
+<body>
+  <div class="zhang_list_page">
+    <header class="zhang_hero">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <span class="zhang_badge">RAG · MySQL 表 zhang_knowledge_file</span>
+      <h1 class="zhang_hero_title">知识库上传管理</h1>
+      <p class="zhang_hero_desc">
+        上传 TXT / PDF 文件，后端解析文字后按 400 字切分为知识分片并入库；
+        分片与提问内容都会输出到浏览器和后端控制台。上传完成后可前往
+        <a class="zhang_inline_link" href="service.html">知识库客服</a> 提问。
+      </p>
+    </header>
+
+    <section class="zhang_api_bar">
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">上传接口</span>
+        <span class="zhang_api_value zhang_api_mono">POST /api/knowledge/upload</span>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">列表接口</span>
+        <a class="zhang_api_link" href="/api/knowledge/files" target="_blank">GET /api/knowledge/files</a>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">文件数</span>
+        <span class="zhang_api_value" id="zhangFileTotal">加载中……</span>
+      </div>
+    </section>
+
+    <section class="zhang_upload_card">
+      <div class="zhang_upload_drop" id="zhangDropArea">
+        <div class="zhang_upload_icon">＋</div>
+        <p class="zhang_upload_text">点击选择文件，或把文件拖到这里</p>
+        <p class="zhang_upload_hint">支持 .txt 与 .pdf，单个文件不超过 10MB</p>
+        <input class="zhang_upload_input" id="zhangFileInput" type="file" accept=".txt,.pdf" multiple>
+      </div>
+
+      <ul class="zhang_pick_list" id="zhangPickList"></ul>
+
+      <div class="zhang_upload_actions">
+        <div class="zhang_demo_links">
+          <span class="zhang_api_label">示例文件：</span>
+          <a href="knowledge/zhang_kb_library.txt" download>图书馆服务指南.txt</a>
+          <a href="knowledge/zhang_kb_network.txt" download>校园网络与账号服务.txt</a>
+        </div>
+        <button class="zhang_chat_send" id="zhangUploadBtn" type="button">开始上传</button>
+      </div>
+
+      <div class="zhang_result_box" id="zhangUploadResult" hidden></div>
+    </section>
+
+    <section class="zhang_file_section">
+      <h2 class="zhang_section_title">已上传知识库文件</h2>
+      <div class="zhang_file_list" id="zhangFileList">
+        <p class="zhang_list_tip">正在加载……</p>
+      </div>
+    </section>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：knowledge.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_knowledge.js"></script>
+</body>
+</html>

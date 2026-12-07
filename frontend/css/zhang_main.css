@@ -273,6 +273,92 @@ body {
   }
 }
 
+/* ---------- 数据列表页通用样式（news / gallery / database 共用） ---------- */
+.zhang_list_page {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 56px 24px 40px;
+}
+
+.zhang_back_link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--zhang_color_text_sub);
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.zhang_back_link:hover {
+  color: var(--zhang_color_accent);
+}
+
+.zhang_code {
+  padding: 1px 6px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.zhang_api_bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin-bottom: 22px;
+  padding: 16px 20px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-left: 3px solid var(--zhang_color_accent);
+  border-radius: 12px;
+  background: var(--zhang_color_card);
+  backdrop-filter: blur(10px);
+}
+
+.zhang_api_item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.zhang_api_label {
+  color: var(--zhang_color_text_sub);
+  letter-spacing: 0.08em;
+}
+
+.zhang_api_link {
+  color: var(--zhang_color_accent);
+  font-family: Consolas, "Courier New", monospace;
+  text-decoration: none;
+}
+
+.zhang_api_link:hover {
+  text-decoration: underline;
+}
+
+.zhang_api_value {
+  color: var(--zhang_color_text);
+  font-weight: 600;
+}
+
+.zhang_list_tip {
+  margin: 0;
+  padding: 28px;
+  border: 1px dashed var(--zhang_color_card_line);
+  border-radius: 14px;
+  color: var(--zhang_color_text_sub);
+  text-align: center;
+}
+
+.zhang_list_error {
+  border-color: rgba(240, 97, 111, 0.5);
+  color: #f0616f;
+}
+
+
 @media (max-width: 640px) {
   .zhang_page {
     padding: 44px 18px 32px;

@@ -9,6 +9,18 @@ backend/.env
 
 *.log
 
+# 知识库上传的原始文件
+backend/uploads/
+
 # 编辑器临时产物
 .trae-html-share-packages/
 .screenshots/
+
+# Trae IDE 配置与本地 skills
+.trae/
+
+# Word 临时锁文件
+~$*.docx
+
+# 他人简历原件（含第三方个人信息，不入仓库）
+个人简历-袁磊-市场版.docx

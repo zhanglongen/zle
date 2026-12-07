@@ -1,0 +1,693 @@
+/**
+ * 姓名：zhanglongen | 学号：24002060418 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ * 个人简历页样式（基础变量与 body 样式见 zhang_main.css）
+ */
+
+/* ---------- 背景：canvas + 光晕 ---------- */
+.zhang_resume_canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.zhang_resume_glow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(76, 201, 240, 0.16), transparent 46%),
+    radial-gradient(circle at 88% 92%, rgba(123, 97, 255, 0.18), transparent 50%);
+}
+
+/* ---------- 页面容器 ---------- */
+.zhang_resume_page {
+  position: relative;
+  z-index: 2;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 24px 32px;
+}
+
+/* ---------- 头部 ---------- */
+.zhang_resume_hero {
+  position: relative;
+  margin-bottom: 22px;
+  padding: 36px 38px;
+  border: 1px solid rgba(76, 201, 240, 0.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(76, 201, 240, 0.18), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(123, 97, 255, 0.2), transparent 58%),
+    rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.zhang_resume_hero::after {
+  content: "";
+  position: absolute;
+  right: -70px;
+  top: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 0 60px rgba(76, 201, 240, 0.12);
+}
+
+.zhang_resume_identity {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.zhang_resume_avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--zhang_color_accent), var(--zhang_color_accent_2));
+  color: #06122a;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 16px 32px rgba(76, 201, 240, 0.28);
+}
+
+.zhang_resume_identity_text {
+  min-width: 0;
+}
+
+.zhang_resume_kicker {
+  margin: 0 0 8px;
+  color: var(--zhang_color_accent);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.zhang_resume_name {
+  margin: 0 0 10px;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  background: linear-gradient(96deg, #ffffff 10%, var(--zhang_color_accent) 60%, var(--zhang_color_accent_2) 96%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zhang_resume_lead {
+  max-width: 640px;
+  margin: 0;
+  color: #c3cde5;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+.zhang_resume_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.zhang_resume_chip {
+  padding: 6px 14px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--zhang_color_text_sub);
+  font-size: 12.5px;
+}
+
+.zhang_resume_contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 22px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--zhang_color_card_line);
+  list-style: none;
+}
+
+.zhang_resume_contact_item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--zhang_color_text);
+  font-size: 13.5px;
+}
+
+.zhang_resume_contact_item svg {
+  width: 16px;
+  height: 16px;
+  color: var(--zhang_color_accent);
+}
+
+.zhang_resume_contact_item a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(154, 168, 199, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.zhang_resume_contact_item a:hover {
+  color: var(--zhang_color_accent);
+  border-color: rgba(76, 201, 240, 0.7);
+}
+
+/* ---------- 布局 ---------- */
+.zhang_resume_layout {
+  display: grid;
+  grid-template-columns: 348px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.zhang_resume_side {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zhang_resume_panel {
+  padding: 24px 24px 22px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(14px);
+}
+
+.zhang_resume_panel_title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.zhang_resume_panel_title::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhang_color_accent), var(--zhang_color_accent_2));
+}
+
+.zhang_resume_edu_school {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.zhang_resume_edu_major {
+  margin: 0 0 2px;
+  color: #c3cde5;
+  font-size: 13px;
+}
+
+.zhang_resume_edu_time {
+  margin: 0 0 18px;
+  color: var(--zhang_color_text_sub);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+}
+
+.zhang_resume_panel_block + .zhang_resume_panel_block {
+  margin-top: 16px;
+}
+
+.zhang_resume_panel_label {
+  margin: 0 0 6px;
+  color: var(--zhang_color_text_sub);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.zhang_resume_panel_text {
+  margin: 0;
+  color: #b9c4dd;
+  font-size: 12.8px;
+  line-height: 1.8;
+}
+
+/* ---------- 专业技能 ---------- */
+.zhang_resume_skill + .zhang_resume_skill {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--zhang_color_card_line);
+}
+
+.zhang_resume_skill_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+
+.zhang_resume_skill_name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.zhang_resume_skill_level {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(76, 201, 240, 0.12);
+  color: var(--zhang_color_accent);
+  font-size: 11px;
+}
+
+.zhang_resume_skill_soft .zhang_resume_skill_name {
+  color: var(--zhang_color_text_sub);
+}
+
+.zhang_resume_skill_tags {
+  margin: 0;
+  color: #aab7d2;
+  font-size: 12.5px;
+  line-height: 1.85;
+}
+
+/* ---------- 主内容区 ---------- */
+.zhang_resume_main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.zhang_resume_section {
+  padding: 26px 28px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.zhang_resume_section_head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.zhang_resume_section_no {
+  color: rgba(76, 201, 240, 0.55);
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.zhang_resume_section_title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 核心优势 ---------- */
+.zhang_resume_strengths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.zhang_resume_strength {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 14px;
+  background: rgba(8, 14, 32, 0.32);
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.zhang_resume_strength:hover {
+  transform: translateY(-3px);
+  border-color: rgba(76, 201, 240, 0.45);
+}
+
+.zhang_resume_strength h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.zhang_resume_strength h3::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--zhang_color_accent), var(--zhang_color_accent_2));
+}
+
+.zhang_resume_strength p {
+  margin: 0;
+  color: #b0bcd7;
+  font-size: 12.8px;
+  line-height: 1.8;
+}
+
+/* ---------- 项目经历 ---------- */
+.zhang_resume_project {
+  position: relative;
+  padding-left: 22px;
+  border-left: 1px solid rgba(76, 201, 240, 0.22);
+}
+
+.zhang_resume_project + .zhang_resume_project {
+  margin-top: 24px;
+}
+
+.zhang_resume_project::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--zhang_color_accent);
+  box-shadow: 0 0 12px rgba(76, 201, 240, 0.85);
+}
+
+.zhang_resume_project_head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.zhang_resume_project_name {
+  margin: 0 0 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.zhang_resume_project_role {
+  margin: 0;
+  color: var(--zhang_color_text_sub);
+  font-size: 12.5px;
+}
+
+.zhang_resume_project_time {
+  padding: 3px 11px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 999px;
+  color: var(--zhang_color_text_sub);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.zhang_resume_project_stack {
+  margin: 10px 0 10px;
+  color: var(--zhang_color_accent);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.zhang_resume_project_extra {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border: 1px dashed var(--zhang_color_card_line);
+  border-radius: 12px;
+  color: #aab7d2;
+  font-size: 12.8px;
+  line-height: 1.8;
+}
+
+.zhang_resume_project_extra strong {
+  color: var(--zhang_color_text);
+}
+
+/* ---------- 列表 ---------- */
+.zhang_resume_dot_list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhang_resume_dot_list li {
+  position: relative;
+  padding-left: 16px;
+  color: #b0bcd7;
+  font-size: 12.8px;
+  line-height: 1.85;
+}
+
+.zhang_resume_dot_list li + li {
+  margin-top: 7px;
+}
+
+.zhang_resume_dot_list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(76, 201, 240, 0.7);
+}
+
+.zhang_resume_dot_list_roomy li {
+  font-size: 13px;
+}
+
+.zhang_resume_dot_list strong {
+  color: var(--zhang_color_text);
+  font-weight: 600;
+}
+
+/* ---------- AI 流程 ---------- */
+.zhang_resume_flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid rgba(123, 97, 255, 0.3);
+  border-radius: 14px;
+  background: linear-gradient(120deg, rgba(76, 201, 240, 0.09), rgba(123, 97, 255, 0.12));
+}
+
+.zhang_resume_flow_step {
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(6, 12, 30, 0.5);
+  color: var(--zhang_color_text);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.zhang_resume_flow_arrow {
+  color: rgba(76, 201, 240, 0.75);
+  font-size: 13px;
+}
+
+/* ---------- 自我评价 ---------- */
+.zhang_resume_summary {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-left: 3px solid var(--zhang_color_accent);
+  border-radius: 0 12px 12px 0;
+  background: rgba(76, 201, 240, 0.06);
+  color: #c3cde5;
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.zhang_resume_links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--zhang_color_card_line);
+  font-size: 12.8px;
+}
+
+.zhang_resume_links_label {
+  color: var(--zhang_color_text_sub);
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+}
+
+.zhang_resume_link {
+  color: var(--zhang_color_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(76, 201, 240, 0.45);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.zhang_resume_link:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.zhang_resume_link_sep {
+  color: rgba(154, 168, 199, 0.6);
+}
+
+/* ---------- 页脚 ---------- */
+.zhang_resume_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--zhang_color_card_line);
+  color: var(--zhang_color_text_sub);
+  font-size: 12px;
+}
+
+/* ---------- 滚动出现 ---------- */
+.zhang_resume_reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.zhang_resume_reveal.zhang_resume_visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 980px) {
+  .zhang_resume_layout {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_resume_side {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .zhang_resume_page {
+    padding: 26px 14px 24px;
+  }
+
+  .zhang_resume_hero {
+    padding: 24px 20px;
+  }
+
+  .zhang_resume_identity {
+    gap: 16px;
+  }
+
+  .zhang_resume_avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    font-size: 28px;
+  }
+
+  .zhang_resume_name {
+    font-size: 34px;
+  }
+
+  .zhang_resume_section {
+    padding: 20px 18px;
+  }
+
+  .zhang_resume_strengths {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_resume_panel {
+    padding: 20px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_resume_reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+  .zhang_resume_canvas,
+  .zhang_resume_glow,
+  .zhang_resume_footer {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+  }
+
+  .zhang_resume_page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .zhang_resume_hero,
+  .zhang_resume_panel,
+  .zhang_resume_section {
+    border-color: #d8dde8 !important;
+    background: #ffffff !important;
+    backdrop-filter: none;
+    break-inside: avoid;
+  }
+
+  .zhang_resume_name {
+    -webkit-text-fill-color: #111111;
+    color: #111111;
+    background: none;
+  }
+
+  .zhang_resume_kicker,
+  .zhang_resume_project_stack,
+  .zhang_resume_link,
+  .zhang_resume_contact_item svg {
+    color: #1f5fa8 !important;
+  }
+
+  .zhang_resume_lead,
+  .zhang_resume_panel_text,
+  .zhang_resume_skill_tags,
+  .zhang_resume_dot_list li,
+  .zhang_resume_strength p,
+  .zhang_resume_project_extra,
+  .zhang_resume_summary {
+    color: #333333 !important;
+  }
+
+  .zhang_resume_summary {
+    background: #f4f6fa !important;
+  }
+
+  .zhang_resume_reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

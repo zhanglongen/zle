@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>功能系统说明 · 张珑恩个人网页作品集</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_features.css">
+</head>
+<body class="zhang_feat_body">
+  <canvas class="zhang_canvas" id="zhangCanvas"></canvas>
+  <div class="zhang_canvas_mask"></div>
+
+  <main class="zhang_page zhang_feat_page">
+    <nav class="zhang_feat_nav">
+      <a class="zhang_feat_back" href="index.html">← 返回首页</a>
+      <span class="zhang_feat_nav_tag">SYSTEM OVERVIEW</span>
+    </nav>
+
+    <header class="zhang_feat_hero">
+      <span class="zhang_badge">后台功能系统 · 说明与截图</span>
+      <h1 class="zhang_hero_title">功能系统说明</h1>
+      <p class="zhang_hero_desc">
+        以下 11 个模块均依赖后台服务运行，因此没有直接放在首页。
+        每个模块都提供页面截图、功能说明、接口与技术标签，
+        并可跳转到真实页面查看。
+      </p>
+      <div class="zhang_feat_notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v6M12 16.4v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <p>
+          运行前请先在 <code>backend</code> 目录执行 <code>node app.js</code>（端口 8528）；
+          「AI 聊天助手（Supabase）」依赖已部署的 Edge Function <code>zhang-ai-chat</code>。
+        </p>
+      </div>
+    </header>
+
+    <!-- 分组一：数据与内容 -->
+    <section class="zhang_feat_group">
+      <div class="zhang_feat_group_head">
+        <h2 class="zhang_feat_group_title">数据与内容</h2>
+        <span class="zhang_feat_group_note">Data &amp; Content</span>
+      </div>
+
+      <div class="zhang_feat_grid">
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_news.jpg" aria-label="放大科技新闻列表截图">
+            <img src="images/screens/zhang_news.jpg" alt="科技新闻列表页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">01</span>
+              <h3 class="zhang_feat_name">科技新闻列表</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              20 条新闻数据存放在 Supabase Postgres 的 <code>zhang_news</code> 表中，
+              由 Express 读取后对外提供接口，前端完成分类筛选、关键词搜索与分页渲染，
+              卡片带分类色条与置顶头条区。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/news/list</span>
+              <span class="zhang_feat_tag">Supabase</span>
+              <span class="zhang_feat_tag">PostgREST</span>
+            </div>
+            <a class="zhang_feat_link" href="news.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_gallery.jpg" aria-label="放大图文列表截图">
+            <img src="images/screens/zhang_gallery.jpg" alt="图文列表页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">02</span>
+              <h3 class="zhang_feat_name">图文列表</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              图文卡片瀑布式排列，支持分类切换、搜索与分页；图片地址与文案均由后端接口返回，
+              前端只负责渲染与交互。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/gallery/list</span>
+              <span class="zhang_feat_tag">Express</span>
+              <span class="zhang_feat_tag">MySQL</span>
+            </div>
+            <a class="zhang_feat_link" href="gallery.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_database.jpg" aria-label="放大数据库测试截图">
+            <img src="images/screens/zhang_database.jpg" alt="数据库连接测试页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">03</span>
+              <h3 class="zhang_feat_name">数据库连接测试</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              页面展示 MySQL 连接状态、数据表清单与示例查询结果，
+              用于快速自检「前端 → 接口 → 数据库」整条链路是否通畅。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/database/test</span>
+              <span class="zhang_feat_tag">MySQL</span>
+              <span class="zhang_feat_tag">连接池</span>
+            </div>
+            <a class="zhang_feat_link" href="database.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 分组二：AI 能力 -->
+    <section class="zhang_feat_group">
+      <div class="zhang_feat_group_head">
+        <h2 class="zhang_feat_group_title">AI 能力</h2>
+        <span class="zhang_feat_group_note">AI Capabilities</span>
+      </div>
+
+      <div class="zhang_feat_grid">
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_chat.jpg" aria-label="放大 AI 聊天截图">
+            <img src="images/screens/zhang_chat.jpg" alt="AI 聊天助手页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">04</span>
+              <h3 class="zhang_feat_name">AI 聊天助手</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              前端把对话发给 Express，后端携带密钥代理 DeepSeek 接口，
+              支持多轮上下文、打字动画与快捷提问，密钥不进入浏览器。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/chat/send</span>
+              <span class="zhang_feat_tag">DeepSeek API</span>
+              <span class="zhang_feat_tag">多轮上下文</span>
+            </div>
+            <a class="zhang_feat_link" href="chat.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_knowledge.jpg" aria-label="放大知识库上传截图">
+            <img src="images/screens/zhang_knowledge.jpg" alt="知识库上传页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">05</span>
+              <h3 class="zhang_feat_name">知识库上传</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              上传 PDF / Markdown / 文本资料，后端解析正文、切片并写入知识库，
+              列表实时展示已上传文件与切片数量，为客服问答提供语料。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/knowledge/upload</span>
+              <span class="zhang_feat_tag">/api/knowledge/files</span>
+              <span class="zhang_feat_tag">文档切片</span>
+            </div>
+            <a class="zhang_feat_link" href="knowledge.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_service.jpg" aria-label="放大知识库客服截图">
+            <img src="images/screens/zhang_service.jpg" alt="知识库客服页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">06</span>
+              <h3 class="zhang_feat_name">知识库客服</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              基于已上传资料做检索增强问答：先召回相关片段，再交给大模型组织答案，
+              回答中标注引用来源，资料未覆盖时明确拒答。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/knowledge/ask</span>
+              <span class="zhang_feat_tag">检索增强</span>
+              <span class="zhang_feat_tag">引用溯源</span>
+            </div>
+            <a class="zhang_feat_link" href="service.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_review.jpg" aria-label="放大商业评论分析截图">
+            <img src="images/screens/zhang_review.jpg" alt="商业评论分析页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">07</span>
+              <h3 class="zhang_feat_name">商业评论分析</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              输入用户评论，后端调用模型输出情感倾向、关键词云与改进建议，
+              结果按结构化 JSON 返回，前端以标签和分数可视化。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/review/analyze</span>
+              <span class="zhang_feat_tag">LLM</span>
+              <span class="zhang_feat_tag">情感分析</span>
+            </div>
+            <a class="zhang_feat_link" href="review.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_speech.jpg" aria-label="放大语音识别截图">
+            <img src="images/screens/zhang_speech.jpg" alt="语音识别页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">08</span>
+              <h3 class="zhang_feat_name">语音识别</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              上传或录制音频，后端转发至语音模型转写为文本，
+              页面展示识别结果、耗时与音频时长，便于核对。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/speech/transcribe</span>
+              <span class="zhang_feat_tag">SenseVoice</span>
+              <span class="zhang_feat_tag">音频上传</span>
+            </div>
+            <a class="zhang_feat_link" href="speech.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_vision.jpg" aria-label="放大图像识别截图">
+            <img src="images/screens/zhang_vision.jpg" alt="图像识别页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">09</span>
+              <h3 class="zhang_feat_name">图像识别</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              上传图片后由多模态模型生成画面描述与识别标签，
+              前端在图片旁展示结果，并保留本次调用耗时。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/vision/analyze</span>
+              <span class="zhang_feat_tag">多模态</span>
+              <span class="zhang_feat_tag">图像理解</span>
+            </div>
+            <a class="zhang_feat_link" href="vision.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_ai_chat.jpg" aria-label="放大 Supabase AI 聊天截图">
+            <img src="images/screens/zhang_ai_chat.jpg" alt="Supabase AI 聊天助手页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">10</span>
+              <h3 class="zhang_feat_name">AI 聊天助手（Supabase）</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              不改动 Express 的版本：页面直接调用 Supabase Edge Function，
+              LLM 密钥放在函数运行环境中，会话与消息落库 Postgres，
+              刷新后可从数据库恢复历史对话。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">functions/v1/zhang-ai-chat</span>
+              <span class="zhang_feat_tag">Edge Function</span>
+              <span class="zhang_feat_tag">RLS</span>
+            </div>
+            <a class="zhang_feat_link" href="ai_chat.html" target="_blank" rel="noreferrer">打开页面 ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 分组三：账号体系 -->
+    <section class="zhang_feat_group">
+      <div class="zhang_feat_group_head">
+        <h2 class="zhang_feat_group_title">账号体系</h2>
+        <span class="zhang_feat_group_note">Account</span>
+      </div>
+
+      <div class="zhang_feat_grid zhang_feat_grid_single">
+        <article class="zhang_feat_card zhang_feat_reveal">
+          <button class="zhang_feat_shot" type="button" data-src="images/screens/zhang_auth.jpg" aria-label="放大登录页面截图">
+            <img src="images/screens/zhang_auth.jpg" alt="登录页面截图" loading="lazy">
+            <span class="zhang_feat_zoom">点击放大</span>
+          </button>
+          <div class="zhang_feat_body">
+            <div class="zhang_feat_top">
+              <span class="zhang_feat_no">11</span>
+              <h3 class="zhang_feat_name">登录 / 注册</h3>
+            </div>
+            <p class="zhang_feat_desc">
+              图形验证码防刷、密码 bcrypt 加密入库、JWT 登录态保持与页面守卫，
+              未登录访问受限页面会自动跳转登录页；退出登录即清理本地凭证。
+            </p>
+            <div class="zhang_feat_tags">
+              <span class="zhang_feat_tag">/api/auth/captcha</span>
+              <span class="zhang_feat_tag">/api/auth/login</span>
+              <span class="zhang_feat_tag">JWT</span>
+              <span class="zhang_feat_tag">bcrypt</span>
+            </div>
+            <div class="zhang_feat_actions">
+              <a class="zhang_feat_link" href="login.html" target="_blank" rel="noreferrer">登录页面 ↗</a>
+              <a class="zhang_feat_link zhang_feat_link_ghost" href="register.html" target="_blank" rel="noreferrer">注册页面 ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="zhang_feat_footer">
+      <span>© 2026 张珑恩 · 个人网页作品集</span>
+      <span class="zhang_feat_footer_note">截图取自本机 8528 实际运行画面</span>
+    </footer>
+  </main>
+
+  <!-- 截图灯箱 -->
+  <div class="zhang_feat_lightbox" id="zhangFeatLightbox" hidden>
+    <button class="zhang_feat_lightbox_close" type="button" id="zhangFeatLightboxClose" aria-label="关闭预览">×</button>
+    <img class="zhang_feat_lightbox_img" id="zhangFeatLightboxImg" src="" alt="页面截图放大预览">
+  </div>
+
+  <script src="js/zhang_canvas.js"></script>
+  <script src="js/zhang_features.js"></script>
+</body>
+</html>

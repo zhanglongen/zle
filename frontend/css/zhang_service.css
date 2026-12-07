@@ -1,0 +1,91 @@
+/**
+ * 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-12 | 大模型：DeepSeek-V4.1-Flash
+ * 知识库客服页样式（在 zhang_chat.css 基础上扩展检索范围与引用来源）
+ */
+.zhang_scope_row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 12px;
+  background: var(--zhang_color_card);
+  backdrop-filter: blur(10px);
+}
+
+.zhang_scope_label {
+  color: var(--zhang_color_text_sub);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.zhang_scope_select {
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 8px;
+  background: rgba(8, 14, 32, 0.75);
+  color: var(--zhang_color_text);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+.zhang_scope_select:focus {
+  border-color: rgba(76, 201, 240, 0.7);
+}
+
+.zhang_scope_manage {
+  margin-left: auto;
+  color: var(--zhang_color_accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.zhang_scope_manage:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 引用来源 ---------- */
+.zhang_source_box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px dashed rgba(123, 97, 255, 0.45);
+  border-radius: 10px;
+  background: rgba(123, 97, 255, 0.08);
+  font-size: 12px;
+  color: var(--zhang_color_text_sub);
+}
+
+.zhang_source_title {
+  display: block;
+  margin-bottom: 6px;
+  color: #b9aaff;
+  font-weight: 700;
+}
+
+.zhang_source_item {
+  display: block;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(123, 97, 255, 0.5);
+  line-height: 1.65;
+}
+
+.zhang_source_item b {
+  color: var(--zhang_color_text);
+  font-weight: 600;
+}
+
+.zhang_source_score {
+  color: var(--zhang_color_accent);
+  margin-left: 6px;
+}
+
+@media (max-width: 560px) {
+  .zhang_scope_manage {
+    margin-left: 0;
+  }
+}

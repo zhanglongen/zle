@@ -9,12 +9,12 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 const zhangIndexRouter = require('./routes/zhang_index');
 
 const zhangApp = express();
-const zhangPort = 8418;
+const zhangPort = Number(process.env.PORT) || 8528;
 
 // 允许所有跨域访问
 zhangApp.use(cors());
-zhangApp.use(express.json());
-zhangApp.use(express.urlencoded({ extended: true }));
+zhangApp.use(express.json({ limit: '10mb' }));
+zhangApp.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // 所有接口统一以 /api/ 为前缀
 zhangApp.use('/api', zhangIndexRouter);

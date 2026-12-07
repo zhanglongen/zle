@@ -44,7 +44,7 @@
       }
     } catch (zhangErr) {
       console.error('[数据库测试] 请求失败：', zhangErr);
-      zhangShowResult('error', '请求失败', '无法连接后端服务，请确认服务已在 8418 端口启动。');
+      zhangShowResult('error', '请求失败', '无法连接后端服务，请确认服务已在 8528 端口启动。');
     } finally {
       zhangSubmitBtn.disabled = false;
       zhangSubmitBtn.textContent = '测试连接';

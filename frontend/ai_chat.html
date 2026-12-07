@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- 姓名：zhanglongen | 学号：24002060418 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 对话助手 | zhanglongen</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_ai_chat.css">
+</head>
+<body>
+  <div class="zhang_ai_page">
+    <header class="zhang_ai_topbar">
+      <a class="zhang_back_link zhang_ai_back" href="index.html">← 返回首页</a>
+      <div class="zhang_ai_top_actions">
+        <span class="zhang_ai_badge">Supabase Edge Function</span>
+        <button type="button" class="zhang_ai_new_btn" id="zhangNewChat">+ 新建对话</button>
+      </div>
+    </header>
+
+    <main class="zhang_ai_shell">
+      <section class="zhang_ai_head">
+        <div class="zhang_ai_avatar">AI</div>
+        <div class="zhang_ai_head_text">
+          <h1 class="zhang_ai_title">AI 对话助手</h1>
+          <p class="zhang_ai_sub">
+            <span class="zhang_ai_dot"></span>
+            deepseek-ai/DeepSeek-V4-Flash · LLM 调用在 Edge Function 内完成
+          </p>
+        </div>
+      </section>
+
+      <section class="zhang_ai_scroll" id="zhangChatScroll">
+        <div class="zhang_ai_welcome" id="zhangChatWelcome">
+          <h2 class="zhang_ai_welcome_title">你好，我是张珑恩作品集里的 AI 助手</h2>
+          <p class="zhang_ai_welcome_desc">
+            消息经 Supabase Edge Function 转发给大模型，对话记录保存在 PostgreSQL 表
+            <code class="zhang_code">zhang_ai_chat_message</code> 中，刷新页面也能接着聊。
+          </p>
+          <div class="zhang_ai_suggest" id="zhangChatSuggest">
+            <button type="button" data-prompt="用三句话介绍一下这个网页作品集">介绍这个作品集</button>
+            <button type="button" data-prompt="前端开发中如何做好无障碍访问？">前端无障碍要点</button>
+            <button type="button" data-prompt="解释一下 Supabase Edge Function 的作用">Edge Function 是什么</button>
+          </div>
+        </div>
+        <div class="zhang_ai_list" id="zhangChatList"></div>
+      </section>
+
+      <form class="zhang_ai_input_bar" id="zhangChatForm">
+        <textarea class="zhang_ai_input" id="zhangChatInput" rows="1" maxlength="2000"
+                  placeholder="输入消息，Enter 发送，Shift + Enter 换行"></textarea>
+        <button type="submit" class="zhang_ai_send" id="zhangChatSend">
+          <span class="zhang_ai_send_text">发送</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="zhang_ai_send_icon">
+            <path d="M3 11.5 21 4l-6.5 17-3.2-6.8L3 11.5Z" fill="none" stroke="currentColor"
+                  stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </form>
+      <p class="zhang_ai_foot">
+        POST /functions/v1/zhang-ai-chat · API Key 仅保存在服务端，不下发到浏览器
+      </p>
+    </main>
+  </div>
+
+  <script src="js/zhang_ai_chat.js"></script>
+</body>
+</html>

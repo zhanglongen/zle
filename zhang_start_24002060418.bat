@@ -1,10 +1,11 @@
 @echo off
 chcp 65001 >nul
-title 张珑恩 - 24002060418 - 后端服务
+title 张珑恩 - 24002060418 - 项目启动（端口 8528）
 echo ================================================
 echo  姓名：张珑恩  学号：24002060418
 echo  大模型：DeepSeek-V4.1-Flash
-echo  正在启动后端服务，端口 8418 ...
+echo  项目端口：8528（8110 + 学号后四位 0418）
+echo  启动地址：http://localhost:8528
 echo ================================================
 echo.
 
@@ -26,7 +27,7 @@ if not exist ".env" (
     echo.
 )
 
-echo [启动] http://localhost:8418
+echo [启动] http://localhost:8528
 echo [提示] 关闭此窗口即可停止服务
 echo.
 

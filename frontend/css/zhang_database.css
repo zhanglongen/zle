@@ -1,29 +1,7 @@
 /**
  * 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash
- * 数据库连接测试页样式
+ * 数据库连接测试页样式（通用列表页样式见 zhang_main.css）
  */
-.zhang_back_link {
-  display: inline-block;
-  margin-bottom: 20px;
-  color: var(--zhang_color_text_sub);
-  font-size: 13px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.zhang_back_link:hover {
-  color: var(--zhang_color_accent);
-}
-
-.zhang_code {
-  padding: 1px 6px;
-  border: 1px solid var(--zhang_color_card_line);
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.08);
-  font-family: Consolas, "Courier New", monospace;
-  font-size: 12px;
-}
-
 .zhang_db_section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

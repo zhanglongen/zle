@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-16 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商业评论分析 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_knowledge.css">
+  <link rel="stylesheet" href="css/zhang_review.css">
+</head>
+<body>
+  <div class="zhang_list_page">
+    <header class="zhang_hero">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <span class="zhang_badge">LLM 情感分析 · MySQL 表 zhang_review_result</span>
+      <h1 class="zhang_hero_title">商业评论智能分析</h1>
+      <p class="zhang_hero_desc">
+        上传包含商业评论的 Excel，后端解析后逐条交给 LLM 判断好评 / 中评 / 差评，
+        结果以饼图展示，并列出有价值的精选评论。请求与响应 JSON 均输出到浏览器与后端控制台。
+      </p>
+    </header>
+
+    <section class="zhang_api_bar">
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">分析接口</span>
+        <span class="zhang_api_value zhang_api_mono">POST /api/review/analyze</span>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">分析条数</span>
+        <span class="zhang_api_value" id="zhangReviewTotal">—</span>
+      </div>
+      <div class="zhang_api_item">
+        <a class="zhang_api_link" href="/api/review/template">下载 Excel 模板</a>
+      </div>
+    </section>
+
+    <section class="zhang_upload_card">
+      <div class="zhang_upload_drop" id="zhangDropArea">
+        <div class="zhang_upload_icon">＋</div>
+        <p class="zhang_upload_text">点击选择 Excel，或把文件拖到这里</p>
+        <p class="zhang_upload_hint">支持 .xlsx / .xls，需包含「评论内容」列，单次最多分析 60 条</p>
+        <input class="zhang_upload_input" id="zhangFileInput" type="file" accept=".xlsx,.xls">
+      </div>
+
+      <ul class="zhang_pick_list" id="zhangPickList"></ul>
+
+      <div class="zhang_upload_actions">
+        <div class="zhang_demo_links">
+          <span class="zhang_api_label">模拟数据（根目录生成）：</span>
+          <a href="/api/review/sample/1" download>餐厅评论.xlsx</a>
+          <a href="/api/review/sample/2" download>酒店评论.xlsx</a>
+          <a href="/api/review/sample/3" download>网店评论.xlsx</a>
+        </div>
+        <button class="zhang_chat_send" id="zhangAnalyzeBtn" type="button">开始分析</button>
+      </div>
+
+      <div class="zhang_result_box" id="zhangResultMsg" hidden></div>
+    </section>
+
+    <section class="zhang_review_result" id="zhangResultSection" hidden>
+      <div class="zhang_stat_row">
+        <div class="zhang_stat_card">
+          <span class="zhang_stat_num" id="zhangStatTotal">0</span>
+          <span class="zhang_stat_label">评论总数</span>
+        </div>
+        <div class="zhang_stat_card zhang_stat_good">
+          <span class="zhang_stat_num" id="zhangStatGood">0</span>
+          <span class="zhang_stat_label">好评</span>
+        </div>
+        <div class="zhang_stat_card zhang_stat_mid">
+          <span class="zhang_stat_num" id="zhangStatMid">0</span>
+          <span class="zhang_stat_label">中评</span>
+        </div>
+        <div class="zhang_stat_card zhang_stat_bad">
+          <span class="zhang_stat_num" id="zhangStatBad">0</span>
+          <span class="zhang_stat_label">差评</span>
+        </div>
+      </div>
+
+      <div class="zhang_pie_wrap">
+        <div class="zhang_pie_box">
+          <h2 class="zhang_section_title">情感分布饼图</h2>
+          <canvas id="zhangPieCanvas" width="300" height="300"></canvas>
+        </div>
+        <div class="zhang_legend_box">
+          <h2 class="zhang_section_title">占比明细</h2>
+          <ul class="zhang_legend" id="zhangLegend"></ul>
+          <p class="zhang_legend_tip">数据来源：LLM 逐条判断结果汇总，同时写入 zhang_review_result 表。</p>
+        </div>
+      </div>
+
+      <div class="zhang_feature_box">
+        <h2 class="zhang_section_title">精选评论</h2>
+        <div class="zhang_feature_list" id="zhangFeatureList"></div>
+      </div>
+
+      <div class="zhang_detail_box">
+        <h2 class="zhang_section_title">全部评论判断结果</h2>
+        <div class="zhang_detail_list" id="zhangDetailList"></div>
+      </div>
+    </section>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：review.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_review.js"></script>
+</body>
+</html>

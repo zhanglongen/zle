@@ -1,0 +1,284 @@
+/**
+ * 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-12 | 大模型：DeepSeek-V4.1-Flash
+ * 知识库上传管理页样式
+ */
+.zhang_inline_link {
+  color: var(--zhang_color_accent);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(76, 201, 240, 0.6);
+}
+
+.zhang_api_mono {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ---------- 上传区 ---------- */
+.zhang_upload_card {
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 16px;
+  background: var(--zhang_color_card);
+  backdrop-filter: blur(10px);
+}
+
+.zhang_upload_drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 34px 20px;
+  border: 2px dashed rgba(76, 201, 240, 0.35);
+  border-radius: 14px;
+  background: rgba(8, 14, 32, 0.4);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.zhang_upload_drop:hover,
+.zhang_upload_drop.zhang_drag_over {
+  border-color: var(--zhang_color_accent);
+  background: rgba(76, 201, 240, 0.08);
+  transform: translateY(-2px);
+}
+
+.zhang_upload_icon {
+  width: 44px;
+  height: 44px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  border: 1px solid rgba(76, 201, 240, 0.5);
+  color: var(--zhang_color_accent);
+  font-size: 24px;
+}
+
+.zhang_upload_text {
+  margin: 4px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.zhang_upload_hint {
+  margin: 0;
+  color: var(--zhang_color_text_sub);
+  font-size: 12px;
+}
+
+.zhang_upload_input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.zhang_pick_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zhang_pick_item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 10px;
+  background: rgba(8, 14, 32, 0.45);
+  font-size: 13px;
+}
+
+.zhang_pick_remove {
+  border: none;
+  background: none;
+  color: #ff9db0;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.zhang_upload_actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.zhang_demo_links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-size: 13px;
+}
+
+.zhang_demo_links a {
+  color: var(--zhang_color_accent);
+  text-decoration: none;
+}
+
+.zhang_demo_links a:hover {
+  text-decoration: underline;
+}
+
+.zhang_chat_send {
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(120deg, var(--zhang_color_accent), var(--zhang_color_accent_2));
+  color: #06101f;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.zhang_chat_send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(76, 201, 240, 0.28);
+}
+
+.zhang_chat_send:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- 上传结果 ---------- */
+.zhang_result_box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid rgba(76, 201, 240, 0.4);
+  border-left: 3px solid var(--zhang_color_accent);
+  border-radius: 10px;
+  background: rgba(76, 201, 240, 0.07);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.zhang_result_box.zhang_result_error {
+  border-color: rgba(240, 97, 111, 0.5);
+  border-left-color: #f0616f;
+  background: rgba(240, 97, 111, 0.08);
+  color: #ffb3bd;
+}
+
+.zhang_result_title {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.zhang_result_preview {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(8, 14, 32, 0.5);
+  color: var(--zhang_color_text_sub);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  max-height: 140px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* ---------- 文件列表 ---------- */
+.zhang_file_section {
+  margin-bottom: 24px;
+}
+
+.zhang_section_title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.zhang_file_list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zhang_file_card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 12px;
+  background: var(--zhang_color_card);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.zhang_file_card:hover {
+  border-color: rgba(76, 201, 240, 0.45);
+  transform: translateY(-2px);
+}
+
+.zhang_file_type {
+  flex: none;
+  width: 44px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  border-radius: 6px;
+  background: rgba(123, 97, 255, 0.2);
+  border: 1px solid rgba(123, 97, 255, 0.45);
+  color: #b9aaff;
+  font-size: 11px;
+  font-family: Consolas, "Courier New", monospace;
+  text-transform: uppercase;
+}
+
+.zhang_file_name {
+  flex: 1 1 220px;
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.zhang_file_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--zhang_color_text_sub);
+  font-size: 12px;
+}
+
+.zhang_file_remove {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 157, 176, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: #ff9db0;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.zhang_file_remove:hover {
+  background: rgba(255, 157, 176, 0.12);
+}
+
+@media (max-width: 640px) {
+  .zhang_upload_actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .zhang_file_remove {
+    margin-left: 0;
+  }
+}

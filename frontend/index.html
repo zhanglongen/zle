@@ -1,51 +1,131 @@
 <!DOCTYPE html>
-<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-09 | 大模型：DeepSeek-V4.1-Flash -->
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人网页作品集 | 张珑恩</title>
+  <title>个人网页作品集 · 张珑恩</title>
   <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_home.css">
 </head>
-<body>
-  <canvas id="zhangCanvas" class="zhang_canvas"></canvas>
+<body class="zhang_home_body">
+  <canvas class="zhang_canvas" id="zhangCanvas"></canvas>
   <div class="zhang_canvas_mask"></div>
 
-  <div class="zhang_page">
-    <header class="zhang_hero">
-      <span class="zhang_badge">项目类别 · 自选</span>
+  <main class="zhang_page zhang_home_page">
+    <!-- 头部 -->
+    <header class="zhang_home_hero">
+      <span class="zhang_badge">高级网页设计 · 期末作品</span>
       <h1 class="zhang_hero_title">个人网页作品集</h1>
       <p class="zhang_hero_desc">
-        基于原生 HTML / CSS / JavaScript 与 Node.js + Express、MySQL 构建的全栈练习项目，
-        所有页面与接口均由本人独立完成。
+        原生 HTML / CSS / JavaScript 手写完成。本页为纯静态展示页，
+        不发起任何后台请求；所有依赖后台接口的功能模块，统一收录在
+        「功能系统说明」页面中，以截图 + 说明的形式呈现。
       </p>
       <div class="zhang_meta">
-        <div class="zhang_meta_item">
-          <span class="zhang_meta_label">姓名</span>
-          <span class="zhang_meta_value">张珑恩</span>
-        </div>
-        <div class="zhang_meta_item">
-          <span class="zhang_meta_label">学号</span>
-          <span class="zhang_meta_value">24002060418</span>
-        </div>
+        <span class="zhang_meta_item"><span class="zhang_meta_label">姓名</span><strong>张珑恩</strong></span>
+        <span class="zhang_meta_item"><span class="zhang_meta_label">学号</span><strong>24002060418</strong></span>
+        <span class="zhang_meta_item"><span class="zhang_meta_label">技术栈</span><strong>原生前端 · Express · MySQL · Supabase</strong></span>
       </div>
     </header>
 
-    <main class="zhang_nav_section">
-      <div class="zhang_nav_head">
-        <h2 class="zhang_nav_title">页面导航</h2>
-        <span class="zhang_nav_count" id="zhangNavCount"></span>
+    <!-- 统计条 -->
+    <section class="zhang_home_stats" aria-label="项目概况">
+      <div class="zhang_home_stat">
+        <strong>1</strong>
+        <span>纯静态页面</span>
       </div>
-      <div class="zhang_nav_grid" id="zhangNavGrid"></div>
-    </main>
+      <div class="zhang_home_stat">
+        <strong>11</strong>
+        <span>后台功能模块</span>
+      </div>
+      <div class="zhang_home_stat">
+        <strong>12</strong>
+        <span>页面截图</span>
+      </div>
+      <div class="zhang_home_stat">
+        <strong>100%</strong>
+        <span>原生实现 · 零 CDN</span>
+      </div>
+    </section>
 
-    <footer class="zhang_footer">
-      <span class="zhang_footer_status" id="zhangStatus">正在检测后端服务……</span>
-      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    <!-- 静态页面 -->
+    <section class="zhang_home_section">
+      <div class="zhang_home_section_head">
+        <h2 class="zhang_home_section_title">静态页面</h2>
+        <span class="zhang_home_section_note">不依赖后台，双击即可打开</span>
+      </div>
+
+      <article class="zhang_home_static_card">
+        <a class="zhang_home_static_thumb" href="resume.html" aria-label="打开个人简历页面">
+          <img src="images/screens/zhang_resume.jpg" alt="个人简历页面截图" loading="lazy">
+          <span class="zhang_home_static_thumb_tag">STATIC</span>
+        </a>
+        <div class="zhang_home_static_body">
+          <h3 class="zhang_home_static_name">个人简历</h3>
+          <p class="zhang_home_static_desc">
+            双栏排版的在线简历：个人信息卡、教育背景、专业技能、项目经历、
+            实践荣誉与自我评价，配套 Canvas 粒子网络背景动画与滚动淡入，
+            并针对打印做了白底黑字适配。
+          </p>
+          <div class="zhang_home_tags">
+            <span class="zhang_home_tag">HTML5</span>
+            <span class="zhang_home_tag">CSS3 Grid / Flex</span>
+            <span class="zhang_home_tag">原生 JavaScript</span>
+            <span class="zhang_home_tag">Canvas</span>
+            <span class="zhang_home_tag">响应式</span>
+          </div>
+          <a class="zhang_home_btn" href="resume.html">查看页面 →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 功能系统入口 -->
+    <section class="zhang_home_section">
+      <div class="zhang_home_section_head">
+        <h2 class="zhang_home_section_title">功能系统</h2>
+        <span class="zhang_home_section_note">依赖后台接口 · 单独收录</span>
+      </div>
+
+      <article class="zhang_home_system_card">
+        <div class="zhang_home_system_body">
+          <p class="zhang_home_system_kicker">SYSTEM OVERVIEW</p>
+          <h3 class="zhang_home_system_name">11 个后台功能模块</h3>
+          <p class="zhang_home_system_desc">
+            科技新闻、图文列表、数据库测试、AI 聊天、知识库上传与客服问答、
+            商业评论分析、语音识别、图像识别、Supabase Edge Function 聊天、
+            登录注册等页面均需要后台服务支持，因此不在本页直接展示。
+            它们统一收录在功能说明页，包含页面截图、功能说明、接口与技术标签，
+            并提供打开实际页面的入口。
+          </p>
+          <div class="zhang_home_tags">
+            <span class="zhang_home_tag">Express RESTful</span>
+            <span class="zhang_home_tag">MySQL</span>
+            <span class="zhang_home_tag">Supabase / Postgres</span>
+            <span class="zhang_home_tag">Edge Function</span>
+            <span class="zhang_home_tag">DeepSeek API</span>
+            <span class="zhang_home_tag">JWT 鉴权</span>
+          </div>
+          <a class="zhang_home_btn zhang_home_btn_accent" href="features.html">查看功能说明与截图 →</a>
+        </div>
+        <div class="zhang_home_system_side">
+          <div class="zhang_home_system_ring">
+            <span class="zhang_home_system_ring_num">11</span>
+            <span class="zhang_home_system_ring_label">MODULES</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="zhang_home_footer">
+      <span>© 2026 张珑恩 · 个人网页作品集</span>
+      <span class="zhang_home_footer_links">
+        <a href="admin.html">后台管理</a>
+        <span class="zhang_home_footer_note">纯静态首页 · 不请求任何后台接口</span>
+      </span>
     </footer>
-  </div>
+  </main>
 
   <script src="js/zhang_canvas.js"></script>
-  <script src="js/zhang_main.js"></script>
 </body>
 </html>

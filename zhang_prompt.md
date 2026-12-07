@@ -84,3 +84,128 @@
 （四）测试数据库链接
 创建database.html页面，输入用户名，密码，链接数据库，成功和错误都有提示。默认用户名root，密码root
 
+---
+
+## 2026-11-09 14:55 | DeepSeek-V4.1-Flash
+
+为什么链接失败（五）完成科技新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容。
+（六）完成图文列表页面的显示，图片可用网络图片或自己创造。一个新的数据库表。
+
+---
+
+## 2026-11-09 15:05 | DeepSeek-V4.1-Flash
+
+那就改成133053
+
+---
+
+## 2026-11-12 15:30 | DeepSeek-V4.1-Flash
+
+完成一个chat.html，内容是调用llm的借口完成聊天功能，发送的提示词和接收到的数据都在控制台输出Api-key：sk-****（密钥已脱敏，原始值见 backend/.env，禁止提交到代码仓库）
+curl --request POST \
+  --url https://api.siliconflow.cn/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'
+
+---
+
+## 2026-11-12 16:20 | DeepSeek-V4.1-Flash
+
+完成知识库上传页面，和知识库客服页面，构建两个要上传的文件，要求如下，知识库管理（RAG）：基于本地文件（如 PDF/TXT）上传、解析，构建专属自动客服或问答系统，包括知识库文件上传模块。发送给llm和从llm获得的信息在控制台输出。
+
+---
+
+## 2026-11-16 13:40 | DeepSeek-V4.1-Flash
+
+在根目录下创建一个启动项目的批处理文件，项目运行端口号改成8110后加我的学号
+
+---
+
+## 2026-11-16 13:52 | DeepSeek-V4.1-Flash
+
+加0418
+
+
+---
+
+## 2026-11-16 14:10 | DeepSeek-V4.1-Flash
+
+完成商业评论等上传和llm进行评价功能上传的是一个excel文件，里面有若干商业评论，格式自拟，上传商业评论后llm会对每一条评论进行判断：好评，中评，差评，讲结果返回，前段以饼状图的形式显示，并显示有价值的精选的评论，在根目录下生成三个excel模拟数据，每个20条评论，可以下载excel模板，llm返回的是json，格式确定好
+
+---
+
+## 2026-11-16 15:20 | DeepSeek-V4.1-Flash
+
+curl --request POST --url https://api.siliconflow.cn/v1/audio/transcriptions -H "Authorization: Bearer YOUR_API_KEY" -F "file=@path/to/your/audio.mp3" -F "model=FunAudioLLM/SenseVoiceSmall" 添加一个语音识别的 这是api
+
+---
+
+## 2026-11-19 10:30 | DeepSeek-V4.1-Flash
+
+curl --request POST --url https://api.siliconflow.cn/v1/chat/completions -H "Content-Type: application/json" -H "Authorization: Bearer YOUR_API_KEY" -d '{"model":"deepseek-ai/DeepSeek-V4-Flash","messages":[{"role":"system","content":"You are a helpful assistant."},{"role":"user","content":"Hello, please introduce yourself."}]}' 在添加一个识别图像的，api给你 另外刚才语音的要做成现场录音之后上传，叫做语音识别
+
+---
+
+## 2026-11-19 14:30 | DeepSeek-V4.1-Flash
+
+完成登录注册页面，页面中有动画，有项目名称，登录注册通过数据库和后台接口完成。满足下列条件：具备登录、注册两个页面及对应接口；表单含基本控件与校验；登录状态可保持（session 或 token 均可）；高阶功能（如"密码加密存储"与"图形验证码"等）至少实现 1 项。扣分：缺登录页或注册页任一项扣 1 分；表单无任何自定义 CSS 扣 1 分；登录状态无法保持扣 1 分；密码加密存储与图形验证码等高阶功能均未实现扣 1 分（实现任一即不扣）扣完为止
+
+---
+
+## 2026-11-23 14:05 | DeepSeek-V4.1-Flash
+
+安装mcp：claude mcp add --scope project --transport http supabase "`https://mcp.supabase.com/mcp?project_ref=jhtoftpilswtinvfuicd&features=docs%2Caccount%2Cdatabase%2Cdebugging%2Cdevelopment%2Cfunctions%2Cbranching%2Cfeedback%2Cnotebooks`"安装skill：npx skills add supabase/agent-skills
+
+---
+
+## 2026-11-23 15:10 | DeepSeek-V4.1-Flash
+
+完成一个新闻列表的设计与实现，后台和数据库使用supabase，cdn下载到本地，表里有20条有意义的模拟数据。数据库信息在根目录的database.md文件中记录
+
+---
+
+## 2026-11-26 15:40 | DeepSeek-V4.1-Flash
+
+完成一个基于supabase的ai聊天功能，llm api调用写在edge function里面，我的api-key是curl --request POST \
+  --url `https://api.siliconflow.cn/v1/chat/completions` \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "deepseek-ai/DeepSeek-V4-Flash",
+    "messages": [
+      {"role": "system", "content": "You are a helpful assistant."},
+      {"role": "user", "content": "Hello, please introduce yourself."}
+    ]
+  }'
+
+---
+
+## 2026-11-26 16:30 | DeepSeek-V4.1-Flash
+
+`e:\高级网页设计\zhanglongen\个人简历-袁磊-市场版.docx`根据word文件，完成简历的html版的设计，页面美观，符合典型简历的要求，有canvas背景动画
+
+---
+
+## 2026-11-26 14:41 | DeepSeek-V4.1-Flash
+
+/plan 重新规划一个项目首页，用来展示静态的html，如果该系统使用了后台接口，则不出现在改首页上，会给它创建一个介绍的html页面，其中包括该页面的截图和说明，形式美观
+
+---
+
+## 2026-11-26 15:20 | DeepSeek-V4.1-Flash
+
+三块都做（后台管理：admin 壳页 + 新闻管理 + 用户管理）
+
+---
+
+## 2026-12-07 | DeepSeek-V4.1-Flash
+
+那你帮我做一下这个报告（LLM应用设计-项目报告，按课程模板生成 docx）
+

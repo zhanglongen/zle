@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-12 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库客服 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_chat.css">
+  <link rel="stylesheet" href="css/zhang_service.css">
+</head>
+<body>
+  <div class="zhang_chat_page">
+    <header class="zhang_chat_header">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <div class="zhang_chat_title_row">
+        <span class="zhang_badge">RAG 客服</span>
+        <h1 class="zhang_chat_title">知识库智能客服</h1>
+      </div>
+      <p class="zhang_chat_subtitle">
+        基于已上传的知识库文件检索并回答，接口：<code class="zhang_code">POST /api/knowledge/ask</code>。
+        提问内容、命中的分片与 LLM 回复均输出到浏览器控制台。
+      </p>
+    </header>
+
+    <div class="zhang_scope_row">
+      <label class="zhang_scope_label" for="zhangScopeSelect">检索范围</label>
+      <select class="zhang_scope_select" id="zhangScopeSelect">
+        <option value="">全部知识库文件</option>
+      </select>
+      <a class="zhang_scope_manage" href="knowledge.html">去管理知识库 →</a>
+    </div>
+
+    <main class="zhang_chat_main">
+      <div class="zhang_chat_window" id="zhangChatWindow">
+        <div class="zhang_chat_msg zhang_chat_msg_system">
+          <div class="zhang_chat_msg_body">
+            你好，我是知识库客服。我的回答只来自已上传的知识库文件，例如可以问"图书馆开放时间是什么时候"或"忘记校园网密码怎么办"。
+          </div>
+        </div>
+      </div>
+
+      <form class="zhang_chat_form" id="zhangChatForm" autocomplete="off">
+        <textarea
+          class="zhang_chat_input"
+          id="zhangChatInput"
+          placeholder="请输入你的问题，按 Enter 发送（Shift + Enter 换行）……"
+          rows="2"
+        ></textarea>
+        <div class="zhang_chat_actions">
+          <button type="button" class="zhang_chat_reset" id="zhangChatReset">清空对话</button>
+          <button type="submit" class="zhang_chat_send" id="zhangChatSend">发送</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：service.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_service.js"></script>
+</body>
+</html>

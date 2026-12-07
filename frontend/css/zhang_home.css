@@ -1,0 +1,455 @@
+/**
+ * 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-26 | 大模型：DeepSeek-V4.1-Flash
+ * 首页样式：纯静态展示页（Hero + 统计条 + 静态页面卡 + 功能系统入口）
+ */
+
+.zhang_home_body {
+  min-height: 100vh;
+}
+
+.zhang_home_page {
+  max-width: 1120px;
+  padding-bottom: 40px;
+}
+
+/* ---------- 头部 ---------- */
+.zhang_home_hero {
+  margin-bottom: 48px;
+  animation: zhang_fade_up 0.8s ease both;
+}
+
+.zhang_home_hero .zhang_hero_title {
+  font-size: 54px;
+}
+
+.zhang_home_hero .zhang_hero_desc {
+  max-width: 760px;
+}
+
+/* ---------- 统计条 ---------- */
+.zhang_home_stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 22px 26px;
+  margin-bottom: 56px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(76, 201, 240, 0.08), rgba(123, 97, 255, 0.08));
+  backdrop-filter: blur(12px);
+  animation: zhang_fade_up 0.9s ease 0.1s both;
+}
+
+.zhang_home_stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(76, 201, 240, 0.35);
+}
+
+.zhang_home_stat strong {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 800;
+  background: linear-gradient(96deg, #ffffff, var(--zhang_color_accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zhang_home_stat span {
+  color: var(--zhang_color_text_sub);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 区块 ---------- */
+.zhang_home_section {
+  margin-bottom: 56px;
+}
+
+.zhang_home_section_head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zhang_home_section_title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.zhang_home_section_title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  margin-right: 12px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--zhang_color_accent), var(--zhang_color_accent_2));
+  vertical-align: -3px;
+}
+
+.zhang_home_section_note {
+  color: var(--zhang_color_text_sub);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- 静态页面卡 ---------- */
+.zhang_home_static_card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 22px;
+  border: 1px solid var(--zhang_color_card_line);
+  border-radius: 20px;
+  background: var(--zhang_color_card);
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.zhang_home_static_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(76, 201, 240, 0.45);
+  box-shadow: 0 18px 40px rgba(4, 10, 28, 0.55);
+}
+
+.zhang_home_static_thumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0a1230;
+}
+
+.zhang_home_static_thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.6s ease;
+}
+
+.zhang_home_static_thumb:hover img {
+  transform: scale(1.04);
+}
+
+.zhang_home_static_thumb_tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(7, 11, 26, 0.72);
+  border: 1px solid rgba(76, 201, 240, 0.45);
+  color: var(--zhang_color_accent);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.zhang_home_static_body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 6px 6px 0;
+}
+
+.zhang_home_static_name {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.zhang_home_static_desc {
+  margin: 0;
+  color: var(--zhang_color_text_sub);
+  font-size: 13.5px;
+  line-height: 1.85;
+}
+
+/* ---------- 标签 ---------- */
+.zhang_home_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zhang_home_tag {
+  padding: 3px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #c9d6f2;
+  font-size: 12px;
+  font-family: "Consolas", "Microsoft YaHei", monospace;
+}
+
+/* ---------- 按钮 ---------- */
+.zhang_home_btn {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 10px 22px;
+  border: 1px solid rgba(76, 201, 240, 0.55);
+  border-radius: 10px;
+  background: rgba(76, 201, 240, 0.12);
+  color: var(--zhang_color_accent);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.zhang_home_btn:hover {
+  background: rgba(76, 201, 240, 0.22);
+  transform: translateX(3px);
+  box-shadow: 0 8px 22px rgba(76, 201, 240, 0.22);
+}
+
+.zhang_home_btn_accent {
+  border-color: rgba(123, 97, 255, 0.6);
+  background: linear-gradient(96deg, rgba(76, 201, 240, 0.18), rgba(123, 97, 255, 0.24));
+  color: #dfe6ff;
+}
+
+.zhang_home_btn_accent:hover {
+  background: linear-gradient(96deg, rgba(76, 201, 240, 0.3), rgba(123, 97, 255, 0.36));
+  box-shadow: 0 8px 24px rgba(123, 97, 255, 0.3);
+}
+
+/* ---------- 功能系统卡 ---------- */
+.zhang_home_system_card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 24px;
+  padding: 32px;
+  border: 1px solid rgba(123, 97, 255, 0.35);
+  border-radius: 20px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(123, 97, 255, 0.28), transparent 46%),
+    linear-gradient(135deg, rgba(16, 26, 58, 0.92), rgba(10, 16, 38, 0.92));
+  backdrop-filter: blur(12px);
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.zhang_home_system_card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(123, 97, 255, 0.6);
+  box-shadow: 0 20px 46px rgba(40, 20, 90, 0.45);
+}
+
+.zhang_home_system_card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(120deg, transparent 40%, #000 100%);
+}
+
+.zhang_home_system_body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zhang_home_system_kicker {
+  margin: 0;
+  color: var(--zhang_color_accent_2);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  font-weight: 600;
+}
+
+.zhang_home_system_name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.zhang_home_system_desc {
+  margin: 0;
+  color: var(--zhang_color_text_sub);
+  font-size: 13.5px;
+  line-height: 1.9;
+  max-width: 640px;
+}
+
+.zhang_home_system_side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zhang_home_system_ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  border: 1px dashed rgba(76, 201, 240, 0.5);
+  background: radial-gradient(circle, rgba(123, 97, 255, 0.22), transparent 70%);
+  animation: zhang_home_pulse 4s ease-in-out infinite;
+}
+
+.zhang_home_system_ring_num {
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1;
+  background: linear-gradient(96deg, #ffffff, var(--zhang_color_accent_2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zhang_home_system_ring_label {
+  margin-top: 6px;
+  color: var(--zhang_color_text_sub);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+@keyframes zhang_home_pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(123, 97, 255, 0.25); }
+  50% { box-shadow: 0 0 0 16px rgba(123, 97, 255, 0); }
+}
+
+/* ---------- 页脚 ---------- */
+.zhang_home_footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--zhang_color_text_sub);
+  font-size: 12.5px;
+}
+
+.zhang_home_footer_note {
+  padding: 3px 12px;
+  border: 1px solid rgba(76, 201, 240, 0.4);
+  border-radius: 999px;
+  color: var(--zhang_color_accent);
+  font-size: 11.5px;
+}
+
+.zhang_home_footer_links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.zhang_home_footer_links a {
+  color: var(--zhang_color_text_sub);
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.zhang_home_footer_links a:hover {
+  color: var(--zhang_color_accent);
+}
+
+/* ---------- 入场动画 ---------- */
+@keyframes zhang_fade_up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 960px) {
+  .zhang_home_hero .zhang_hero_title {
+    font-size: 42px;
+  }
+
+  .zhang_home_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .zhang_home_static_card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .zhang_home_system_card {
+    grid-template-columns: 1fr;
+  }
+
+  .zhang_home_system_side {
+    order: -1;
+    justify-content: flex-start;
+  }
+
+  .zhang_home_system_ring {
+    width: 120px;
+    height: 120px;
+  }
+
+  .zhang_home_system_ring_num {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .zhang_home_page {
+    padding: 48px 18px 32px;
+  }
+
+  .zhang_home_hero .zhang_hero_title {
+    font-size: 34px;
+  }
+
+  .zhang_home_stats {
+    padding: 18px;
+  }
+
+  .zhang_home_stat strong {
+    font-size: 22px;
+  }
+
+  .zhang_home_system_card {
+    padding: 22px;
+  }
+
+  .zhang_home_section_head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhang_home_hero,
+  .zhang_home_stats {
+    animation: none;
+  }
+
+  .zhang_home_system_ring {
+    animation: none;
+  }
+}

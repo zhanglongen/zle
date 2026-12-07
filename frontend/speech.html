@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-16 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>语音识别 | 张珑恩</title>
+  <link rel="stylesheet" href="css/zhang_main.css">
+  <link rel="stylesheet" href="css/zhang_review.css">
+  <link rel="stylesheet" href="css/zhang_speech.css">
+</head>
+<body>
+  <div class="zhang_list_page">
+    <header class="zhang_hero">
+      <a class="zhang_back_link" href="index.html">← 返回首页</a>
+      <span class="zhang_badge">SenseVoiceSmall · SiliconFlow</span>
+      <h1 class="zhang_hero_title">语音识别（ASR）</h1>
+      <p class="zhang_hero_desc">
+        支持浏览器实时录音或上传音频文件，后端调用 FunAudioLLM/SenseVoiceSmall 模型识别，
+        返回转写文本与上游原始 JSON。发送给上游的数据和收到的数据均输出到控制台。
+      </p>
+    </header>
+
+    <section class="zhang_api_bar">
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">识别接口</span>
+        <span class="zhang_api_value zhang_api_mono">POST /api/speech/transcribe</span>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">模型</span>
+        <span class="zhang_api_value zhang_api_mono">FunAudioLLM/SenseVoiceSmall</span>
+      </div>
+      <div class="zhang_api_item">
+        <span class="zhang_api_label">支持格式</span>
+        <span class="zhang_api_value zhang_api_mono">mp3 / wav / m4a / ogg / webm / flac</span>
+      </div>
+    </section>
+
+    <section class="zhang_speech_card">
+      <div class="zhang_record_panel">
+        <button class="zhang_record_btn" id="zhangRecordBtn" type="button">
+          <span class="zhang_record_icon" id="zhangRecordIcon">●</span>
+          <span id="zhangRecordText">开始现场录音</span>
+        </button>
+        <span class="zhang_record_time" id="zhangRecordTime">00:00</span>
+        <audio id="zhangAudioPreview" controls hidden></audio>
+      </div>
+
+      <div class="zhang_or_sep"><span>或上传已有音频</span></div>
+
+      <div class="zhang_upload_drop" id="zhangDropArea">
+        <div class="zhang_upload_icon">＋</div>
+        <p class="zhang_upload_text">点击选择音频，或把文件拖到这里</p>
+        <p class="zhang_upload_hint">支持 mp3 / wav / m4a / ogg / webm / flac，单次不超过 25MB</p>
+        <input class="zhang_upload_input" id="zhangFileInput" type="file" accept="audio/*">
+      </div>
+
+      <div class="zhang_upload_actions">
+        <div class="zhang_file_info" id="zhangFileInfo" hidden></div>
+        <button class="zhang_chat_send" id="zhangTranscribeBtn" type="button">开始识别</button>
+      </div>
+
+      <div class="zhang_result_box" id="zhangResultMsg" hidden></div>
+    </section>
+
+    <section class="zhang_trans_result" id="zhangTransResult" hidden>
+      <div class="zhang_trans_box">
+        <h2 class="zhang_section_title">识别文本</h2>
+        <div class="zhang_trans_text" id="zhangTransText"></div>
+      </div>
+      <details class="zhang_trans_raw">
+        <summary>上游原始 JSON（console 也有输出）</summary>
+        <pre id="zhangTransRaw"></pre>
+      </details>
+    </section>
+
+    <footer class="zhang_footer">
+      <span class="zhang_footer_status zhang_status_success">页面：speech.html</span>
+      <span class="zhang_footer_sign">张珑恩 · 24002060418</span>
+    </footer>
+  </div>
+
+  <script src="js/zhang_speech.js"></script>
+</body>
+</html>

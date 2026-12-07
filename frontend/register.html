@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- 姓名：张珑恩 | 学号：24002060418 | 时间：2026-11-19 | 大模型：DeepSeek-V4.1-Flash -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 | 张珑恩 · 个人网页作品集</title>
+  <link rel="stylesheet" href="css/zhang_auth.css">
+</head>
+<body>
+  <canvas id="zhangAuthBg" class="zhang_auth_bg"></canvas>
+
+  <div class="zhang_auth_page">
+    <div id="zhangAuthBox" class="zhang_auth_wrap">
+      <div class="zhang_auth_card">
+        <div class="zhang_auth_header">
+          <div class="zhang_auth_logo">ZL</div>
+          <h1 class="zhang_auth_title">个人网页作品集</h1>
+          <p class="zhang_auth_sub">注册新账号 · 张珑恩 · 24002060418</p>
+        </div>
+
+        <div id="zhangAuthMsg" class="zhang_auth_msg"></div>
+
+        <form id="zhangRegisterForm" autocomplete="off">
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">用户名</label>
+            <input class="zhang_form_input" name="zhangUsername" id="zhangUsername" placeholder="3-20 位字母/数字/下划线" required minlength="3" maxlength="20" pattern="^[a-zA-Z0-9_]+$" autocomplete="username">
+            <div class="zhang_hint">只能包含字母、数字、下划线，3-20 位</div>
+          </div>
+
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">昵称（可选）</label>
+            <input class="zhang_form_input" name="zhangNickname" id="zhangNickname" placeholder="不填则与用户名相同" maxlength="32">
+          </div>
+
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">邮箱</label>
+            <input class="zhang_form_input" name="zhangEmail" id="zhangEmail" type="email" placeholder="example@domain.com" required maxlength="64">
+          </div>
+
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">密码</label>
+            <input class="zhang_form_input" name="zhangPassword" id="zhangPassword" type="password" placeholder="6-32 位" required minlength="6" maxlength="32" autocomplete="new-password">
+          </div>
+
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">确认密码</label>
+            <input class="zhang_form_input" name="zhangPassword2" id="zhangPassword2" type="password" placeholder="再次输入密码" required minlength="6" maxlength="32" autocomplete="new-password">
+          </div>
+
+          <div class="zhang_form_group">
+            <label class="zhang_form_label">验证码</label>
+            <div class="zhang_captcha_row">
+              <input class="zhang_form_input zhang_captcha_input" name="zhangCaptchaCode" id="zhangCaptchaCode" placeholder="右侧图形验证码" required minlength="4" maxlength="4">
+              <img class="zhang_captcha_img" id="zhangCaptchaImg" alt="验证码（点击刷新）" title="点击刷新验证码">
+            </div>
+          </div>
+
+          <button type="submit" class="zhang_auth_submit" id="zhangSubmitBtn">注 册</button>
+        </form>
+
+        <div class="zhang_auth_footer">
+          已有账号？<a href="login.html">去登录 →</a>
+          <div class="zhang_auth_home"><a href="index.html">← 返回首页</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/zhang_auth_common.js"></script>
+  <script src="js/zhang_register.js"></script>
+</body>
+</html>
